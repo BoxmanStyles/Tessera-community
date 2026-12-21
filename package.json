@@ -1,0 +1,17 @@
+{
+  "name": "virga-community-modules",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0"
+  }
+}

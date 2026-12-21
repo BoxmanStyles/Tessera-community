@@ -1,0 +1,15 @@
+{
+  "id": "images",
+  "name": "Image Studio",
+  "description": "Generate images and storyboards using ComfyUI, with optional AI prompt direction.",
+  "version": "1.0.0",
+  "author": "Virga",
+  "kind": "studio",
+  "capabilities": [
+    "export",
+    "ai",
+    "comfy",
+    "board"
+  ],
+  "skill": "Image Studio generates via local ComfyUI with SD/SDXL checkpoints. Open the installed module before calling community_run. image.plan {prompt,count,provider,model,sequence} drafts editable image prompts. image.generate {prompt,shots?,checkpoint?,port?,width?,height?,steps?,cfg?,count?,seed?,negative?,draft?,denoise?,references?,board?} renders one to six images asynchronously. image.status {} checks progress, image.storyboard {} sends completed selected images to Board. Choose an installed checkpoint; use consistent seeds and subject, setting and palette for sequences; preserve source reference and prompt. Use PNG for alpha/lossless, WebP for compact previews, JPEG only for photos. The director can use Claude Code, Codex, Antigravity, local or free provider; it plans prompts while ComfyUI generates pixels. Do not claim a render completed until image.status reports it. Never send references to an online AI provider without the user's approval."
+}

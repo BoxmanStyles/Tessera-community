@@ -1,0 +1,13 @@
+{
+  "id": "appearance",
+  "name": "Interface Customization",
+  "description": "Customize Virga with validated color, typography, scale, radius and layout presets. Import and export JSON themes.",
+  "version": "1.0.0",
+  "author": "Virga",
+  "kind": "studio",
+  "capabilities": [
+    "export",
+    "theme"
+  ],
+  "skill": "Apply user-approved visual settings with validated JSON tokens; custom JavaScript and network access are unavailable."
+}

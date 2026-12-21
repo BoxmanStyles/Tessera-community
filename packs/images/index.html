@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="studio-header">
+    <div>
+      <h1 data-i18n="title">Image Studio</h1>
+      <div class="muted" data-i18n="subtitle">Create individual images and connected sequences.</div>
+    </div>
+    <div class="connection">
+      <span id="engine-status" class="status" role="status" data-i18n="disconnected">Disconnected</span>
+      <label><span data-i18n="port">Port</span><input id="port" type="number" min="1024" max="65535" value="8188" aria-label="ComfyUI port"></label>
+      <button id="connect" data-i18n="connect">Connect ComfyUI</button>
+    </div>
+  </header>
+  <main class="studio">
+    <section class="panel settings" aria-labelledby="settings-heading">
+      <h2 id="settings-heading" data-i18n="settings">Generation settings</h2>
+      <label><span data-i18n="checkpoint">Image model (checkpoint)</span><select id="checkpoint"><option value="" data-i18n="connectFirst">Connect to load models</option></select></label>
+      <p class="hint" data-i18n="checkpointHint">Uses a supported Stable Diffusion or SDXL checkpoint installed in ComfyUI.</p>
+      <div class="grid two">
+        <label><span data-i18n="width">Width</span><select id="width"><option>512</option><option>768</option><option selected>1024</option><option>1280</option><option>1536</option></select></label>
+        <label><span data-i18n="height">Height</span><select id="height"><option>512</option><option>768</option><option selected>1024</option><option>1280</option><option>1536</option></select></label>
+        <label><span data-i18n="steps">Steps</span><input id="steps" type="number" min="1" max="50" value="25"></label>
+        <label><span data-i18n="guidance">Guidance (CFG)</span><input id="cfg" type="number" min="1" max="15" step=".5" value="6"></label>
+        <label><span data-i18n="batch">Images / shots</span><input id="count" type="number" min="1" max="6" value="1"></label>
+        <label><span data-i18n="seed">Seed (optional)</span><input id="seed" type="number" min="0" max="4294967295" step="1"></label>
+      </div>
+      <label class="option"><input id="draft" type="checkbox"><span data-i18n="draft">Quick draft preview (extra render)</span></label>
+      <label><span data-i18n="negative">Negative prompt</span><textarea id="negative" rows="3" data-placeholder="negativePlaceholder" placeholder="Elements to avoid"></textarea></label>
+      <div class="rule"></div>
+      <h2 data-i18n="references">Reference images</h2>
+      <label class="file-label"><span data-i18n="attach">Add references</span><input id="references" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+      <div id="reference-list" class="reference-list"></div>
+      <p class="hint" data-i18n="refsHint">Up to 3 images, 3 MB each. Each generated image uses one reference in rotation.</p>
+      <label><span data-i18n="strength">Transformation strength</span><input id="denoise" type="range" min=".1" max="1" step=".05" value=".55"><output id="denoise-value">0.55</output></label>
+      <div class="rule"></div>
+      <h2 data-i18n="director">AI director</h2>
+      <label><span data-i18n="provider">Provider</span>
+        <select id="provider"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="antigravity">Antigravity</option><option value="local" data-i18n="local">Local model</option><option value="free" data-i18n="free">Free API</option></select>
+      </label>
+      <label><span data-i18n="model">Model (optional)</span><input id="model" maxlength="120" data-placeholder="modelPlaceholder" placeholder="Use the provider's default"></label>
+      <p class="hint" data-i18n="directorHint">Directs prompts and storyboards using your chosen agent. ComfyUI renders the images.</p>
+      <div class="actions">
+        <button id="refine" data-i18n="refine">Refine prompt</button>
+        <button id="plan" data-i18n="plan">Plan sequence</button>
+      </div>
+    </section>
+    <section class="workbench" aria-labelledby="workbench-heading">
+      <div class="panel gallery-panel">
+        <div class="bar">
+          <h2 id="workbench-heading" data-i18n="preview">Preview</h2>
+          <button id="board" disabled data-i18n="board">Send to Board</button>
+        </div>
+        <div id="gallery" class="gallery" aria-live="polite">
+          <div id="empty" class="empty">
+            <div class="frame-icon" aria-hidden="true"></div>
+            <p data-i18n="empty">Generated images appear here as each job finishes.</p>
+          </div>
+        </div>
+        <div class="progress-line"><progress id="progress" max="1" value="0"></progress><span id="progress-label" role="status"></span></div>
+      </div>
+      <div class="panel composition">
+        <label><span data-i18n="prompt">Describe your image or storyboard</span><textarea id="prompt" rows="5" maxlength="24000" data-placeholder="promptPlaceholder" placeholder="Subject, composition, lighting, material, mood…"></textarea></label>
+        <label id="shots-label" hidden><span data-i18n="shots">Sequence prompts (one per line)</span><textarea id="shots" rows="5" maxlength="24000"></textarea></label>
+        <div class="bar">
+          <span class="hint" id="notice" role="status"></span>
+          <button id="generate" class="primary" disabled data-i18n="generate">Generate images</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

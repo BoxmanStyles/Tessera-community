@@ -1,0 +1,14 @@
+{
+  "id": "3d",
+  "name": "Sculta Studio",
+  "description": "Generate and edit 3D geometry using text, image references and existing meshes. Export for games, CAD and 3D printing.",
+  "version": "1.0.0",
+  "author": "Virga",
+  "kind": "studio",
+  "capabilities": [
+    "export",
+    "ai",
+    "sculta"
+  ],
+  "skill": "Sculta Studio: MCP action sculta.render accepts {script,format?,unit?,view?}; call it with Sculta-Pipe source to update the interactive model and return diagnostics. Use a name assignment with chained operations, e.g. body = box(1,2,0.2) | cut(cyl(0.1,0.4)); name independent parts separately and prefix construction-only helpers with _. Select metres for games, mm for printing, use GLB for games and STL/3MF for print. Make cutters cross target faces, keep topology manifold, avoid accidental overlap, use real-world dimensions and grounded pivots. Existing scripts are complete scene definitions; preserve independent parts, named materials, and unrelated dimensions when iterating. Use an imported mesh chosen in the module via load(\"reference.glb\") / reference.obj / reference.stl. Do not access other file paths or run Shell instructions. Images provide shape and proportion references, not guaranteed exact dimensions. Material factors support color, metallic and roughness. Inspect diagnostics and preview before export."
+}

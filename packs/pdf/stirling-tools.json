@@ -1,0 +1,2868 @@
+[
+  {
+    "endpoint": "/api/v1/security/validate-compliance",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/security/sanitize-pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "removeJavaScript",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": true
+      },
+      {
+        "name": "removeEmbeddedFiles",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": true
+      },
+      {
+        "name": "removeXMPMetadata",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      },
+      {
+        "name": "removeMetadata",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      },
+      {
+        "name": "removeLinks",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      },
+      {
+        "name": "removeFonts",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/security/remove-password",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "password",
+        "type": "string",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "removeAll",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "ownerPassword",
+        "type": "string",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "sourcePassword",
+        "type": "string",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "retainedOpeningPassword",
+        "type": "string",
+        "multiple": false,
+        "required": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/security/redact",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pageNumbers",
+        "type": "string",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "redactions",
+        "type": "array",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "convertPDFToImage",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      },
+      {
+        "name": "pageRedactionColor",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "default": "#000000"
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/security/get-info-on-pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/security/auto-redact",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "listOfText",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "example": "text\ntext2"
+      },
+      {
+        "name": "useRegex",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      },
+      {
+        "name": "wholeWordSearch",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      },
+      {
+        "name": "caseSensitive",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "redactColor",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "default": "#000000"
+      },
+      {
+        "name": "customPadding",
+        "type": "number",
+        "multiple": false,
+        "required": true,
+        "default": 0
+      },
+      {
+        "name": "convertPDFToImage",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/security/add-watermark",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "watermarkType",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "text",
+          "image"
+        ]
+      },
+      {
+        "name": "watermarkText",
+        "type": "string",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "watermarkImage",
+        "type": "file",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "alphabet",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "roman",
+          "arabic",
+          "japanese",
+          "korean",
+          "chinese",
+          "thai"
+        ],
+        "default": "roman"
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 12,
+        "minimum": 1
+      },
+      {
+        "name": "rotation",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 0
+      },
+      {
+        "name": "opacity",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 0.5
+      },
+      {
+        "name": "customColor",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "#d3d3d3"
+      },
+      {
+        "name": "convertPDFToImage",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "widthSpacer",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "default": 50,
+        "minimum": 0
+      },
+      {
+        "name": "heightSpacer",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "default": 50,
+        "minimum": 0
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/security/add-password",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "ownerPassword",
+        "type": "string",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "password",
+        "type": "string",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "sourcePassword",
+        "type": "string",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "preserveExisting",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "keyLength",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          40,
+          128,
+          256
+        ],
+        "default": 256
+      },
+      {
+        "name": "preventAssembly",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "preventExtractContent",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "preventExtractForAccessibility",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "preventFillInForm",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "preventModify",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "preventModifyAnnotations",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "preventPrinting",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "preventPrintingFaithful",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/security/accessibility-report",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "profile",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "ua1",
+          "ua2"
+        ],
+        "default": "ua1"
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/update-metadata",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "deleteAll",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      },
+      {
+        "name": "keepOmitted",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "author",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "example": "author"
+      },
+      {
+        "name": "creationDate",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "example": "2023/10/01 12:00:00"
+      },
+      {
+        "name": "creator",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "example": "creator"
+      },
+      {
+        "name": "keywords",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "example": "keywords"
+      },
+      {
+        "name": "modificationDate",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "example": "2023/10/01 12:00:00"
+      },
+      {
+        "name": "producer",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "example": "producer"
+      },
+      {
+        "name": "subject",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "example": "subject"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "example": "title"
+      },
+      {
+        "name": "trapped",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "True",
+          "False",
+          "Unknown"
+        ]
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/scanner-effect",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "quality",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "example": "high"
+      },
+      {
+        "name": "rotation",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "none",
+          "slight",
+          "moderate",
+          "severe"
+        ],
+        "example": "none"
+      },
+      {
+        "name": "colorspace",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "grayscale",
+          "color"
+        ],
+        "example": "grayscale"
+      },
+      {
+        "name": "advancedEnabled",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "example": false
+      },
+      {
+        "name": "brightness",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "example": 1
+      },
+      {
+        "name": "contrast",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "example": 1
+      },
+      {
+        "name": "blur",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "example": 1
+      },
+      {
+        "name": "noise",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "example": 8
+      },
+      {
+        "name": "resolution",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "example": 300
+      },
+      {
+        "name": "border",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "example": 20
+      },
+      {
+        "name": "rotate",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "example": 0
+      },
+      {
+        "name": "rotateVariance",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "example": 2
+      },
+      {
+        "name": "yellowish",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "example": false
+      },
+      {
+        "name": "rotationValue",
+        "type": "integer",
+        "multiple": false,
+        "required": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/replace-invert-pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "replaceAndInvertOption",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "HIGH_CONTRAST_COLOR",
+          "CUSTOM_COLOR",
+          "FULL_INVERSION",
+          "COLOR_SPACE_CONVERSION",
+          "HIGH_CONTRAST_COLOR",
+          "CUSTOM_COLOR",
+          "FULL_INVERSION",
+          "COLOR_SPACE_CONVERSION"
+        ],
+        "default": "HIGH_CONTRAST_COLOR"
+      },
+      {
+        "name": "highContrastColorCombination",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "WHITE_TEXT_ON_BLACK",
+          "BLACK_TEXT_ON_WHITE",
+          "YELLOW_TEXT_ON_BLACK",
+          "GREEN_TEXT_ON_BLACK",
+          "WHITE_TEXT_ON_BLACK",
+          "BLACK_TEXT_ON_WHITE",
+          "YELLOW_TEXT_ON_BLACK",
+          "GREEN_TEXT_ON_BLACK"
+        ],
+        "default": "WHITE_TEXT_ON_BLACK"
+      },
+      {
+        "name": "backGroundColor",
+        "type": "string",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "textColor",
+        "type": "string",
+        "multiple": false,
+        "required": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/repair",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/rename-attachment",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "attachmentName",
+        "type": "string",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "newName",
+        "type": "string",
+        "multiple": false,
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/remove-blanks",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "threshold",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "default": 10,
+        "minimum": 0,
+        "maximum": 255
+      },
+      {
+        "name": "whitePercent",
+        "type": "number",
+        "multiple": false,
+        "required": true,
+        "default": 99.9,
+        "minimum": 0.1,
+        "maximum": 100
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/ocr-pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "languages",
+        "type": "array",
+        "multiple": false,
+        "required": false,
+        "default": [
+          "eng"
+        ]
+      },
+      {
+        "name": "sidecar",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "deskew",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "rotatePages",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "clean",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "cleanFinal",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "ocrType",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "skip-text",
+          "force-ocr",
+          "Normal"
+        ],
+        "default": "skip-text"
+      },
+      {
+        "name": "ocrRenderType",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "hocr",
+          "sandwich"
+        ],
+        "default": "hocr"
+      },
+      {
+        "name": "removeImagesAfter",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/list-attachments",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/flatten",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "flattenOnlyForms",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      },
+      {
+        "name": "renderDpi",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "minimum": 72
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/flatten-portfolio",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/extract-single-attachment",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "attachmentName",
+        "type": "string",
+        "multiple": false,
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/extract-images",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "format",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "png",
+          "jpeg",
+          "gif"
+        ],
+        "default": "png"
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/extract-image-scans",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "angleThreshold",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "default": 10
+      },
+      {
+        "name": "tolerance",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "default": 30
+      },
+      {
+        "name": "minArea",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "default": 10000
+      },
+      {
+        "name": "minContourArea",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "default": 500
+      },
+      {
+        "name": "borderSize",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "default": 1
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/extract-attachments",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/delete-attachment",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "attachmentName",
+        "type": "string",
+        "multiple": false,
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/decompress-pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/create-portfolio",
+    "fields": [
+      {
+        "name": "files",
+        "type": "file",
+        "multiple": true,
+        "required": true
+      },
+      {
+        "name": "coverTitle",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "PDF Portfolio"
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/compress-pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "optimizeLevel",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "default": 5
+      },
+      {
+        "name": "expectedOutputSize",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "example": "25KB"
+      },
+      {
+        "name": "linearize",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      },
+      {
+        "name": "normalize",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      },
+      {
+        "name": "grayscale",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      },
+      {
+        "name": "lineArt",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "lineArtThreshold",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 55
+      },
+      {
+        "name": "lineArtEdgeLevel",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          1,
+          2,
+          3
+        ],
+        "default": 1
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/auto-split-pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "duplexMode",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/auto-rotate-pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "detectionMode",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "auto",
+          "text",
+          "osd"
+        ],
+        "default": "auto"
+      },
+      {
+        "name": "confidenceThreshold",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 14,
+        "minimum": 0
+      },
+      {
+        "name": "dryRun",
+        "type": "boolean",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "inferUndetected",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": true
+      },
+      {
+        "name": "pageRotations",
+        "type": "array",
+        "multiple": false,
+        "required": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/auto-rename",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "useFirstTextAsFallback",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/add-stamp",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pageNumbers",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "all"
+      },
+      {
+        "name": "stampType",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "text",
+          "image",
+          "qr"
+        ]
+      },
+      {
+        "name": "stampText",
+        "type": "string",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "stampImage",
+        "type": "file",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "position",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "default": 5
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 40
+      },
+      {
+        "name": "opacity",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 0.5
+      },
+      {
+        "name": "customColor",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "#d3d3d3"
+      },
+      {
+        "name": "rotation",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 0
+      },
+      {
+        "name": "alphabet",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "roman",
+          "arabic",
+          "japanese",
+          "korean",
+          "chinese",
+          "thai"
+        ],
+        "default": "roman"
+      },
+      {
+        "name": "overrideX",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": -1
+      },
+      {
+        "name": "overrideY",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": -1
+      },
+      {
+        "name": "customMargin",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "small",
+          "medium",
+          "large",
+          "x-large"
+        ],
+        "default": "medium"
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/add-page-numbers",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pageNumbers",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "all"
+      },
+      {
+        "name": "fontType",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "helvetica",
+          "courier",
+          "times"
+        ]
+      },
+      {
+        "name": "position",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "default": 8
+      },
+      {
+        "name": "customText",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "{n}",
+        "example": "Page {n} of {total}"
+      },
+      {
+        "name": "pagesToNumber",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "all"
+      },
+      {
+        "name": "startingNumber",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "default": 1,
+        "minimum": 1
+      },
+      {
+        "name": "fontSize",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 12,
+        "minimum": 1
+      },
+      {
+        "name": "fontColor",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "#000000",
+        "example": "#000000"
+      },
+      {
+        "name": "customMargin",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "small",
+          "medium",
+          "large",
+          "x-large"
+        ],
+        "default": "medium"
+      },
+      {
+        "name": "zeroPad",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "default": 0,
+        "minimum": 0
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/add-image",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "imageFile",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "x",
+        "type": "number",
+        "multiple": false,
+        "required": true,
+        "default": 0
+      },
+      {
+        "name": "y",
+        "type": "number",
+        "multiple": false,
+        "required": true,
+        "default": 0
+      },
+      {
+        "name": "everyPage",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/add-comments",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "comments",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "example": "[{\"pageIndex\":0,\"x\":72,\"y\":720,\"width\":20,\"height\":20,\"text\":\"Check this paragraph\",\"author\":\"Reviewer\",\"subject\":\"Unclear wording\"}]"
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/misc/add-attachments",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "attachments",
+        "type": "file",
+        "multiple": true,
+        "required": true
+      },
+      {
+        "name": "convertToPdfA3b",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/split-pdf-by-sections",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pageNumbers",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "example": "1,3,5-9"
+      },
+      {
+        "name": "splitMode",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "CUSTOM",
+          "SPLIT_ALL_EXCEPT_FIRST_AND_LAST",
+          "SPLIT_ALL_EXCEPT_FIRST",
+          "SPLIT_ALL_EXCEPT_LAST",
+          "SPLIT_ALL"
+        ]
+      },
+      {
+        "name": "horizontalDivisions",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "default": 0,
+        "minimum": 0,
+        "maximum": 50
+      },
+      {
+        "name": "verticalDivisions",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "default": 1,
+        "minimum": 0,
+        "maximum": 50
+      },
+      {
+        "name": "merge",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/split-pdf-by-chapters",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "includeMetadata",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "allowDuplicates",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "bookmarkLevel",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "default": 1,
+        "minimum": 0
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/split-pages",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pageNumbers",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "default": "all"
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/split-for-poster-print",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pageSize",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "A4",
+          "Letter",
+          "A3",
+          "A5",
+          "Legal",
+          "Tabloid"
+        ]
+      },
+      {
+        "name": "rightToLeft",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "xFactor",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "default": 2,
+        "minimum": 1,
+        "maximum": 10
+      },
+      {
+        "name": "yFactor",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "default": 2,
+        "minimum": 1,
+        "maximum": 10
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/split-by-size-or-count",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "splitType",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          0,
+          1,
+          2
+        ],
+        "default": 0
+      },
+      {
+        "name": "splitValue",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "10MB"
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/scale-pages",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pageSize",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "A0",
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "LETTER",
+          "LEGAL",
+          "KEEP",
+          "CUSTOM"
+        ],
+        "default": "KEEP"
+      },
+      {
+        "name": "orientation",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "PORTRAIT",
+          "LANDSCAPE"
+        ],
+        "default": "PORTRAIT"
+      },
+      {
+        "name": "scaleFactor",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 1,
+        "minimum": 0
+      },
+      {
+        "name": "customWidth",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "minimum": 0
+      },
+      {
+        "name": "customHeight",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "minimum": 0
+      },
+      {
+        "name": "customUnit",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "mm",
+          "cm",
+          "in"
+        ],
+        "default": "mm"
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/rotate-pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "angle",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          0,
+          90,
+          180,
+          270
+        ]
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/remove-pages",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pageNumbers",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "all"
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/remove-image-pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/rearrange-pages",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pageNumbers",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "all"
+      },
+      {
+        "name": "customMode",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "CUSTOM",
+          "REVERSE_ORDER",
+          "DUPLEX_SORT",
+          "BOOKLET_SORT",
+          "SIDE_STITCH_BOOKLET_SORT",
+          "ODD_EVEN_SPLIT",
+          "ODD_EVEN_MERGE",
+          "REMOVE_FIRST",
+          "REMOVE_LAST",
+          "REMOVE_FIRST_AND_LAST",
+          "DUPLICATE"
+        ]
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/pdf-to-single-page",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/overlay-pdfs",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "overlayFiles",
+        "type": "file",
+        "multiple": true,
+        "required": true
+      },
+      {
+        "name": "overlayMode",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "SequentialOverlay",
+          "InterleavedOverlay",
+          "FixedRepeatOverlay"
+        ]
+      },
+      {
+        "name": "counts",
+        "type": "array",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "overlayPosition",
+        "type": "number",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/multi-page-layout",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "mode",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "DEFAULT",
+          "CUSTOM"
+        ],
+        "default": "DEFAULT"
+      },
+      {
+        "name": "pagesPerSheet",
+        "type": "integer",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          2,
+          4,
+          9,
+          16
+        ]
+      },
+      {
+        "name": "arrangement",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "BY_ROWS",
+          "BY_COLUMNS"
+        ],
+        "default": "BY_ROWS"
+      },
+      {
+        "name": "readingDirection",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "LTR",
+          "RTL"
+        ],
+        "default": "LTR"
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 1,
+        "example": 3,
+        "minimum": 1,
+        "maximum": 300
+      },
+      {
+        "name": "cols",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 2,
+        "example": 2,
+        "minimum": 1,
+        "maximum": 300
+      },
+      {
+        "name": "orientation",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "PORTRAIT",
+          "LANDSCAPE"
+        ],
+        "default": "PORTRAIT"
+      },
+      {
+        "name": "innerMargin",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 0,
+        "example": 200,
+        "minimum": 0
+      },
+      {
+        "name": "topMargin",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 0,
+        "example": 200,
+        "minimum": 0
+      },
+      {
+        "name": "bottomMargin",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 0,
+        "example": 200,
+        "minimum": 0
+      },
+      {
+        "name": "leftMargin",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 0,
+        "example": 200,
+        "minimum": 0
+      },
+      {
+        "name": "rightMargin",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 0,
+        "example": 200,
+        "minimum": 0
+      },
+      {
+        "name": "borderWidth",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 1,
+        "example": 2,
+        "minimum": 0
+      },
+      {
+        "name": "addBorder",
+        "type": "boolean",
+        "multiple": false,
+        "required": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/merge-pdfs",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": true,
+        "required": true
+      },
+      {
+        "name": "sortType",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "orderProvided",
+          "byFileName",
+          "byDateModified",
+          "byDateCreated",
+          "byPDFTitle"
+        ],
+        "default": "orderProvided"
+      },
+      {
+        "name": "removeCertSign",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": true
+      },
+      {
+        "name": "generateToc",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/extract-bookmarks",
+    "fields": [
+      {
+        "name": "file",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/edit-table-of-contents",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "bookmarkData",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "example": "[{\\\"title\\\":\\\"Chapter 1\\\",\\\"pageNumber\\\":1,\\\"children\\\":[{\\\"title\\\":\\\"Section 1.1\\\",\\\"pageNumber\\\":2}]}]"
+      },
+      {
+        "name": "replaceExisting",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "example": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/crop",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pageNumbers",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "all"
+      },
+      {
+        "name": "x",
+        "type": "number",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "y",
+        "type": "number",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "removeDataOutsideCrop",
+        "type": "boolean",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "autoCrop",
+        "type": "boolean",
+        "multiple": false,
+        "required": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/general/booklet-imposition",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pagesPerSheet",
+        "type": "number",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          2
+        ],
+        "default": 2
+      },
+      {
+        "name": "addBorder",
+        "type": "boolean",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "spineLocation",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "LEFT",
+          "RIGHT"
+        ],
+        "default": "LEFT"
+      },
+      {
+        "name": "addGutter",
+        "type": "boolean",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "gutterSize",
+        "type": "number",
+        "multiple": false,
+        "required": false,
+        "default": 12
+      },
+      {
+        "name": "doubleSided",
+        "type": "boolean",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "duplexPass",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "BOTH",
+          "FIRST",
+          "SECOND"
+        ],
+        "default": "BOTH"
+      },
+      {
+        "name": "flipOnShortEdge",
+        "type": "boolean",
+        "multiple": false,
+        "required": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/xml",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/xlsx",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pageNumbers",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "all"
+      },
+      {
+        "name": "tableDetection",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "STRICT",
+          "BALANCED",
+          "LENIENT"
+        ],
+        "default": "BALANCED"
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/word",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "outputFormat",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "docx",
+          "odt"
+        ]
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/ua",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "profile",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "ua1",
+          "ua2"
+        ],
+        "default": "ua1"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "multiple": false,
+        "required": false
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "en-US"
+      },
+      {
+        "name": "overrideLanguage",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "existingTags",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "auto",
+          "keep",
+          "rebuild"
+        ],
+        "default": "auto"
+      },
+      {
+        "name": "figurePolicy",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "require-alt",
+          "mark-decorative"
+        ],
+        "default": "require-alt"
+      },
+      {
+        "name": "embedFonts",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": true
+      },
+      {
+        "name": "altText",
+        "type": "string",
+        "multiple": false,
+        "required": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/text",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "outputFormat",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "rtf",
+          "txt"
+        ]
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/presentation",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "outputFormat",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "ppt",
+          "pptx",
+          "odp"
+        ]
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/pdfa",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "outputFormat",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "pdfa",
+          "pdfa-1",
+          "pdfa-2",
+          "pdfa-2b",
+          "pdfa-3",
+          "pdfa-3b",
+          "pdfa-1a",
+          "pdfa-2a",
+          "pdfa-3a",
+          "pdfx"
+        ]
+      },
+      {
+        "name": "pdfUa",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      },
+      {
+        "name": "strict",
+        "type": "boolean",
+        "multiple": false,
+        "required": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/markdown",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/img",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pageNumbers",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "all"
+      },
+      {
+        "name": "imageFormat",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "png",
+          "jpeg",
+          "jpg",
+          "gif",
+          "webp"
+        ],
+        "default": "png"
+      },
+      {
+        "name": "singleOrMultiple",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "single",
+          "multiple"
+        ],
+        "default": "multiple"
+      },
+      {
+        "name": "colorType",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "color",
+          "greyscale",
+          "blackwhite"
+        ],
+        "default": "color"
+      },
+      {
+        "name": "dpi",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "default": 300
+      },
+      {
+        "name": "includeAnnotations",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/html",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/epub",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "detectChapters",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          true,
+          false
+        ],
+        "default": true
+      },
+      {
+        "name": "targetDevice",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "TABLET_PHONE_IMAGES",
+          "KINDLE_EINK_TEXT",
+          "TABLET_PHONE_IMAGES",
+          "KINDLE_EINK_TEXT"
+        ],
+        "default": "TABLET_PHONE_IMAGES"
+      },
+      {
+        "name": "outputFormat",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "EPUB",
+          "AZW3",
+          "EPUB",
+          "AZW3"
+        ],
+        "default": "EPUB"
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/csv",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "pageNumbers",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "default": "all"
+      },
+      {
+        "name": "tableDetection",
+        "type": "string",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          "STRICT",
+          "BALANCED",
+          "LENIENT"
+        ],
+        "default": "BALANCED"
+      },
+      {
+        "name": "singleFile",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/cbz",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "dpi",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "example": 150
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/pdf/cbr",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "dpi",
+        "type": "integer",
+        "multiple": false,
+        "required": true,
+        "example": 150
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/markdown/pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/img/pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": true,
+        "required": true
+      },
+      {
+        "name": "fitOption",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "fillPage",
+          "fitDocumentToImage",
+          "fitDocumentToPage",
+          "maintainAspectRatio"
+        ],
+        "default": "fillPage"
+      },
+      {
+        "name": "colorType",
+        "type": "string",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          "color",
+          "greyscale",
+          "blackwhite"
+        ],
+        "default": "color"
+      },
+      {
+        "name": "autoRotate",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/file/pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/ebook/pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "includeTableOfContents",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          true,
+          false
+        ],
+        "default": false
+      },
+      {
+        "name": "includePageNumbers",
+        "type": "boolean",
+        "multiple": false,
+        "required": true,
+        "enum": [
+          true,
+          false
+        ],
+        "default": false
+      },
+      {
+        "name": "optimizeForEbook",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "enum": [
+          true,
+          false
+        ],
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/cbz/pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "optimizeForEbook",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      }
+    ]
+  },
+  {
+    "endpoint": "/api/v1/convert/cbr/pdf",
+    "fields": [
+      {
+        "name": "fileInput",
+        "type": "file",
+        "multiple": false,
+        "required": true
+      },
+      {
+        "name": "optimizeForEbook",
+        "type": "boolean",
+        "multiple": false,
+        "required": false,
+        "default": false
+      }
+    ]
+  }
+]

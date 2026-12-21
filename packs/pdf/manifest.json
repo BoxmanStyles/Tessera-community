@@ -1,0 +1,13 @@
+{
+  "id": "pdf",
+  "name": "PDF Studio",
+  "description": "Edit PDFs offline and connect to a local Stirling PDF instance for conversion and additional tools.",
+  "version": "1.0.0",
+  "author": "Virga",
+  "kind": "studio",
+  "capabilities": [
+    "export",
+    "pdf"
+  ],
+  "skill": "Open PDF Studio and select files before using community_run. pdf.list returns the available local operations and Stirling endpoints. pdf.stirling accepts an endpoint and fields for explicitly selected files. Use the local actions listed by pdf.list, preserve original files, and check outputs before exporting."
+}

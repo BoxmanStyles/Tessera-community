@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sculta Studio</title><link rel="stylesheet" href="styles.css"></head>
+  <body>
+    <main class="studio">
+      <header class="heading">
+        <div>
+          <h1>Sculta Studio</h1>
+          <p data-label="subtitle">Modelado 3D generativo</p>
+        </div>
+        <span class="engine"><span aria-hidden="true"></span> Sculta 0.4.7</span>
+      </header>
+      <section class="workbench" aria-label="Studio">
+        <article class="preview-panel">
+          <div class="preview-head">
+            <h2 data-label="preview">Vista previa</h2>
+            <div class="view-tabs" role="group" data-label-aria="preview">
+              <button id="interactiveButton" class="selected" type="button">3D</button>
+              <button id="imageButton" type="button" data-label="render">Render</button>
+              <button id="fitButton" type="button" data-label="fit">Centrar</button>
+            </div>
+          </div>
+          <div id="viewport" class="viewport">
+            <div id="threeView" class="three-view"></div>
+            <img id="nativePreview" alt="" hidden>
+            <div id="emptyPreview" class="empty-preview">
+              <div class="empty-cube" aria-hidden="true">◇</div>
+              <strong data-label="emptyTitle">Tu modelo aparecerá aquí</strong>
+              <p data-label="emptyHint">Describe un objeto o importa una malla para empezar.</p>
+            </div>
+            <div id="progress" class="progress" hidden role="status"><span class="spinner"></span><span id="progressText"></span></div>
+          </div>
+          <footer class="preview-foot">
+            <span id="geometryInfo" data-label="noGeometry">Sin geometría</span>
+            <span id="orbitHint" data-label="orbit">Arrastra para girar · Rueda para acercar</span>
+          </footer>
+        </article>
+        <aside class="inspector">
+          <div class="inspector-section">
+            <h2 data-label="model">Modelo de IA</h2>
+            <label for="provider" data-label="provider">Proveedor</label>
+            <select id="provider">
+              <option value="codex">Codex</option><option value="claude">Claude Code</option>
+              <option value="antigravity">Antigravity</option><option value="local" data-label="local">Modelo local</option>
+              <option value="free" data-label="free">API gratuita</option>
+            </select>
+            <label for="model" data-label="modelId">Modelo (opcional)</label>
+            <input id="model" type="text" data-placeholder="defaultModel" placeholder="Predeterminado del proveedor" maxlength="120">
+          </div>
+          <div class="inspector-section">
+            <h2 data-label="references">Referencias</h2>
+            <label class="file-button" for="images" data-label="addImages">Agregar imágenes</label>
+            <input class="visually-hidden" id="images" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+            <div id="imageList" class="reference-list"></div>
+            <label class="file-button" for="mesh" data-label="importMesh">Importar modelo</label>
+            <input class="visually-hidden" id="mesh" type="file" accept=".glb,.obj,.stl">
+            <div id="meshList" class="reference-list"></div>
+            <p class="muted caption" data-label="meshHelp">GLB, OBJ o STL. Hasta 20 MB por malla.</p>
+          </div>
+          <div class="inspector-section output">
+            <h2 data-label="output">Exportación</h2>
+            <div class="field-row">
+              <label><span data-label="format">Formato</span><select id="format"><option>GLB</option><option>STL</option><option>OBJ</option><option>3MF</option><option>STEP</option><option>PNG</option><option>SVG</option><option>SCULTA</option></select></label>
+              <label><span data-label="units">Unidades</span><select id="unit"><option value="m">m</option><option value="cm">cm</option><option value="mm">mm</option></select></label>
+            </div>
+            <label for="view" data-label="renderView">Vista de render</label>
+            <select id="view"><option value="quad" data-label="quad">Cuatro vistas</option><option value="iso" data-label="iso">Isométrica</option><option value="front" data-label="front">Frontal</option><option value="right" data-label="right">Lateral</option><option value="top" data-label="top">Superior</option></select>
+            <button id="export" type="button" class="button secondary" disabled data-label="export">Exportar archivo</button>
+          </div>
+        </aside>
+      </section>
+      <section class="composer">
+        <label for="prompt" data-label="instructions">Instrucciones para la IA</label>
+        <textarea id="prompt" rows="3" maxlength="12000" data-placeholder="promptPlaceholder" placeholder="Crea una maceta hexagonal con drenaje, modifica el material a cobre o cambia el tamaño..."></textarea>
+        <div class="composer-controls">
+          <div class="modes">
+            <label for="purpose" data-label="purpose">Uso final</label>
+            <select id="purpose"><option value="general" data-label="general">General</option><option value="game" data-label="game">Asset para juego</option><option value="print" data-label="print">Impresión 3D</option><option value="cad">CAD</option></select>
+          </div>
+          <div class="actions">
+            <button id="reset" type="button" class="button secondary" data-label="reset">Nuevo</button>
+            <button id="generate" type="button" class="button primary" data-label="generate">Generar modelo</button>
+          </div>
+        </div>
+      </section>
+      <details class="script-panel">
+        <summary data-label="source">Script y diagnóstico</summary>
+        <p class="muted caption" data-label="sourceHelp">Edita el script Sculta-Pipe y renderiza directamente sin emplear IA.</p>
+        <textarea id="script" rows="8" maxlength="40000" spellcheck="false" aria-label="Sculta-Pipe" placeholder="part = box(1, 1, 1)"></textarea>
+        <button id="runScript" class="button secondary" type="button" data-label="runScript">Renderizar script</button>
+        <pre id="diagnostics" hidden></pre>
+      </details>
+      <p id="status" class="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

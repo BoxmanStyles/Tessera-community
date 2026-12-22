@@ -1,0 +1,56 @@
+name: Forum index
+
+on:
+  pull_request:
+    paths: ["forum/**"]
+  push:
+    branches: [main]
+    paths: ["forum/**", "!forum/catalog.json"]
+  schedule:
+    - cron: "17 5 * * *" # stars and dates, once a day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The rules come from main. The request is only read as data: nothing of it runs.
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.pull_request.base.sha }}", path: base, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.pull_request.head.sha }}", repository: "${{ github.event.pull_request.head.repo.full_name }}", path: request, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node ../base/forum/build.mjs check ../base
+        working-directory: request
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+
+  build:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    concurrency: forum-index
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test forum/build.test.mjs
+      - run: node forum/build.mjs build
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+      - name: Save the index if it changed
+        run: |
+          git add forum/catalog.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the Forum index"
+          git pull --rebase origin main
+          git push origin HEAD:main

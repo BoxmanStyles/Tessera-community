@@ -1,0 +1,39 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "night-notes",
+    "kind": "module",
+    "name": "Night Notes",
+    "description": "Example entry for documentation and tests. It isn't a real project.",
+    "version": "1.1.0",
+    "author": "Example",
+    "license": "MIT",
+    "repository": "example/night-notes",
+    "minTessera": "1.4.0",
+    "platforms": ["any"],
+    "permissions": ["export"],
+    "dependencies": [],
+    "tags": ["notes"],
+    "maintenance": "active",
+    "screenshots": []
+  },
+  "repoId": 1,
+  "addedAt": "2026-12-21",
+  "releases": [
+    {
+      "version": "1.1.0",
+      "tag": "v1.1.0",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "url": "https://github.com/example/night-notes/releases/download/v1.1.0/night-notes-1.1.0.json",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "bytes": 2048,
+      "permissions": ["export"],
+      "dependencies": [],
+      "minTessera": "1.4.0",
+      "maxTessera": "",
+      "platforms": ["any"],
+      "reviewedAt": "",
+      "notes": ""
+    }
+  ]
+}

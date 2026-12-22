@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, "dist");
+// This repository was called Virga-community. Installed versions of Virga only accept files under the old name,
+// and GitHub redirects it, so the registry keeps it. Never create another repository called Virga-community.
 const base = "https://github.com/BoxmanStyles/Virga-community/releases/download";
 const tag = process.argv[2] || "v1.0.0";
 if (!/^v[0-9]+\.[0-9]+\.[0-9]+$/.test(tag)) throw new Error("Invalid release tag");

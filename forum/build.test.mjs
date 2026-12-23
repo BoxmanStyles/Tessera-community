@@ -26,6 +26,46 @@ test("the example is valid and common mistakes are found", () => {
   assert.equal(problems(example(), "other.json").length, 1);
 });
 
+test("modules made with the SDK have their own permissions and need a Tessera that knows them", () => {
+  const sdk = (over = {}) => { const e = example(); Object.assign(e.manifest, { sdk: "1.0", minTessera: "1.5.0", permissions: ["storage", "board.write"], ...over }); e.releases[0].permissions = e.manifest.permissions; return e; };
+  assert.deepEqual(problems(sdk()), []);
+  assert.deepEqual(problems(sdk({ minTessera: "2.0.0" })), []);
+  for (const bad of [{ sdk: "" }, { sdk: "one" }, { sdk: 1 }, { minTessera: "1.4.9" }, { minTessera: "1.5.0-beta.1" }, { kind: "theme" }, { permissions: ["comfy"] }, { permissions: ["files"] }]) assert.notEqual(problems(sdk(bad)).length, 0, JSON.stringify(bad));
+  // Its releases from before the SDK stay valid.
+  const e = sdk();
+  e.releases.push({ ...example().releases[0], version: "0.9.0", permissions: ["comfy"] });
+  assert.deepEqual(problems(e), []);
+});
+
+const widget = (over = {}, manifest = {}) => {
+  const e = example();
+  Object.assign(e.manifest, { kind: "widget", sdk: "1.1", minTessera: "1.5.0", permissions: ["storage"], widget: { size: [4, 3], min: [2, 2], max: [8, 6], refresh: 60, settings: [{ key: "city", type: "text", label: { en: "City", es: "Ciudad" }, default: "" }], ...over }, ...manifest });
+  e.releases[0].permissions = e.manifest.permissions;
+  return e;
+};
+
+test("a widget says its room and settings within limits", () => {
+  assert.deepEqual(problems(widget()), []);
+  const setting = (s) => ({ settings: [{ key: "a", type: "number", label: "A", default: 1, ...s }] });
+  assert.deepEqual(problems(widget(setting({ min: 0, max: 5 }))), []);
+  for (const bad of [{ size: [9, 3] }, { min: [0, 1] }, { max: [25, 6] }, { refresh: 5 }, { script: "x" }, setting({ key: "a b" }), setting({ default: 9, max: 5 }), setting({ type: "script" }), setting({ type: "choice", default: "a", options: [] }), setting({ label: { en: "A" } })]) assert.notEqual(problems(widget(bad)).length, 0, JSON.stringify(bad));
+  for (const bad of [{ sdk: "1.0" }, { widget: undefined }, { kind: "module" }]) assert.notEqual(problems(widget({}, bad)).length, 0, JSON.stringify(bad));
+});
+
+test("a desktop has no permissions and its widgets are approved before it", async () => {
+  const e = example();
+  Object.assign(e.manifest, { kind: "desktop", permissions: [], dependencies: [{ id: "moon-phase", version: "^1.0" }] });
+  e.releases[0].permissions = [];
+  assert.deepEqual(problems(e), []);
+  const root = folder(e);
+  assert.match((await check(root, folder(), net()))[0], /moon-phase/);
+  const moon = widget({}, { id: "moon-phase" });
+  writeFileSync(join(root, "forum/entries/moon-phase.json"), JSON.stringify(moon));
+  assert.deepEqual(await check(root, folder(), net()), []);
+  e.manifest.permissions = e.releases[0].permissions = ["export"];
+  assert.notEqual(problems(e).length, 0);
+});
+
 test("a published version and its repository can't change", () => {
   const e = example();
   e.releases[0].sha256 = "f".repeat(64);

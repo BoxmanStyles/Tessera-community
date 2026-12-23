@@ -7,9 +7,14 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const KINDS = ["module", "skill", "theme", "agent", "mcp", "automation", "template", "component", "project", "snippet", "asset", "workspace"];
-const INSTALLABLE = ["module", "skill", "theme"];
+const KINDS = ["module", "skill", "theme", "agent", "mcp", "automation", "template", "component", "project", "snippet", "asset", "workspace", "widget", "desktop"];
+const INSTALLABLE = ["module", "skill", "theme", "automation", "widget", "desktop"];
 const PERMISSIONS = ["export", "theme", "ai", "sculta", "comfy", "pdf", "board"];
+/** Permissions of modules made with Tessera's SDK (`sdk` in the manifest), and the first Tessera that knows them. */
+const SDK_PERMISSIONS = ["storage", "export", "notifications", "workspace", "theme", "history", "board.read", "board.write", "kanban.read", "kanban.write", "folio.read", "folio.write", "ai"];
+const SDK_SINCE = [1, 5, 0];
+/** Widgets for Home came in SDK 1.1. A desktop can use up to 60, and each one is a dependency. */
+const CELLS = 24, MAX_WIDGETS = 60;
 const MAX_PACKAGE = 32 * 1024 * 1024;
 const VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/;
 const REPO = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/(?!\.{1,2}$)[A-Za-z0-9._-]{1,100}$/;
@@ -17,6 +22,7 @@ const ID = /^(?!-)[a-z0-9-]{2,64}(?<!-)$/;
 const HIDDEN = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/;
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const reaches = (v, min) => { const n = String(v).split(/[-+]/)[0].split(".").map(Number); for (let i = 0; i < 3; i++) if (n[i] !== min[i]) return n[i] > min[i]; return !String(v).includes("-"); };
 const strings = (v) => Array.isArray(v) && v.every((x) => typeof x === "string");
 const image = (u) => {
   try { const x = new URL(u); return x.protocol === "https:" && !x.username && !x.port && (x.host === "github.com" || x.host.endsWith(".githubusercontent.com")); }
@@ -27,6 +33,38 @@ const releaseUrl = (repo, url) => {
   const start = `https://github.com/${repo}/releases/download/`;
   return typeof url === "string" && url.toLowerCase().startsWith(start.toLowerCase()) && /^(?!\.{1,2}\/)[\w.+%-]+\/(?!\.{1,2}$)[\w.+%-]+$/.test(url.slice(start.length));
 };
+
+const text = (v, max) => typeof v === "string" && v.trim() !== "" && [...v].length <= max && !HIDDEN.test(v);
+const words = (v, max) => text(v, max) || (v && typeof v === "object" && same(Object.keys(v).sort(), ["en", "es"]) && text(v.en, max) && text(v.es, max));
+const only = (o, keys) => o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).every((k) => keys.includes(k));
+/** What is wrong with the `widget` block, or "". Same rules as widget.rs. */
+function widget(m) {
+  const w = m.widget;
+  if (m.kind !== "widget") return w === undefined ? "" : `kind ${m.kind}`;
+  if (!only(w, ["size", "min", "max", "refresh", "settings"])) return "missing or with unknown fields";
+  const [major, minor] = String(m.sdk ?? "").split(".").map(Number);
+  if (!(major > 1 || (major === 1 && minor >= 1))) return "it needs sdk 1.1";
+  const cells = (v) => Array.isArray(v) && v.length === 2 && v.every((n) => Number.isInteger(n) && n >= 1 && n <= CELLS);
+  if (![w.size, w.min, w.max].every(cells) || w.size.some((n, i) => n < w.min[i] || n > w.max[i])) return "size";
+  const refresh = w.refresh ?? 0;
+  if (!Number.isInteger(refresh) || (refresh !== 0 && (refresh < 15 || refresh > 86400))) return "refresh";
+  const list = w.settings ?? [];
+  if (!Array.isArray(list) || list.length > 30 || new Set(list.map((s) => s?.key)).size !== list.length) return "settings";
+  const good = (s) => {
+    if (!only(s, ["key", "type", "label", "default", "min", "max", "options"]) || !/^[A-Za-z][\w-]{0,39}$/.test(s.key ?? "") || !words(s.label, 60)) return false;
+    if (s.type !== "choice" && s.options?.length) return false;
+    if (s.type !== "number" && (s.min !== undefined || s.max !== undefined)) return false;
+    const d = s.default;
+    if (s.type === "text") return typeof d === "string" && [...d].length <= 200 && !HIDDEN.test(d);
+    if (s.type === "number") return typeof d === "number" && d >= (s.min ?? -Infinity) && d <= (s.max ?? Infinity);
+    if (s.type === "boolean") return typeof d === "boolean";
+    if (s.type === "color") return typeof d === "string" && /^#[0-9a-f]{6}$/i.test(d);
+    if (s.type !== "choice" || !Array.isArray(s.options) || s.options.length < 2 || s.options.length > 20) return false;
+    return s.options.every((o) => only(o, ["value", "label"]) && text(o.value, 40) && words(o.label, 60)) && new Set(s.options.map((o) => o.value)).size === s.options.length && s.options.some((o) => o.value === d);
+  };
+  const bad = list.find((s) => !good(s));
+  return bad ? `settings ${bad?.key}` : "";
+}
 
 /** Every problem of an entry, as sentences. Empty = valid. */
 export function problems(e, file = "") {
@@ -47,10 +85,17 @@ export function problems(e, file = "") {
   need(VERSION.test(m.version ?? ""), "version must look like 1.0.0");
   need(VERSION.test(m.minTessera ?? "") && (!m.maxTessera || VERSION.test(m.maxTessera)), "minTessera and maxTessera must look like 1.0.0");
   need(strings(m.platforms) && m.platforms.length && m.platforms.every((p) => ["any", "windows", "macos", "linux"].includes(p)), "platforms isn't valid");
-  need(strings(m.permissions) && m.permissions.every((p) => PERMISSIONS.includes(p)), "unknown permission");
+  const allowed = m.sdk ? SDK_PERMISSIONS : PERMISSIONS;
+  need(strings(m.permissions) && m.permissions.every((p) => allowed.includes(p)), "unknown permission");
+  // An older Tessera would drop the whole entry, with its earlier releases.
+  if (m.sdk !== undefined && m.sdk !== "") need(["module", "widget"].includes(m.kind) && /^\d{1,4}\.\d{1,4}$/.test(m.sdk) && reaches(m.minTessera, SDK_SINCE), `sdk must look like 1.0, in a module or widget, with minTessera ${SDK_SINCE.join(".")} or later`);
+  const w = widget(m);
+  need(!w, `widget isn't valid: ${w}`);
+  need(m.kind !== "desktop" || !m.permissions?.length, "a desktop has no permissions of its own");
   need(strings(m.tags) && m.tags.length <= 10 && m.tags.every((t) => /^[a-z0-9-]{1,30}$/.test(t)), "tags aren't valid");
   need(["active", "maintenance", "deprecated"].includes(m.maintenance), "maintenance isn't valid");
-  need(Array.isArray(m.dependencies) && m.dependencies.length <= 20 && m.dependencies.every((d) => ID.test(d.id ?? "") && d.id !== m.id && typeof d.version === "string" && d.version), "dependencies aren't valid");
+  need(Array.isArray(m.dependencies) && m.dependencies.length <= (m.kind === "desktop" ? MAX_WIDGETS : 20) && m.dependencies.every((d) => ID.test(d.id ?? "") && d.id !== m.id && typeof d.version === "string" && d.version), "dependencies aren't valid");
+  need(m.engines === undefined || (m.kind === "module" && Array.isArray(m.engines) && m.engines.length <= 20 && m.engines.every((d) => ID.test(d.id ?? "") && typeof d.version === "string" && d.version.length <= 60)), "engines aren't valid");
   need(strings(m.screenshots) && m.screenshots.length <= 8 && [m.icon, ...m.screenshots].filter(Boolean).every(image), "images must be on GitHub");
   need(Number.isInteger(e.repoId) && e.repoId > 0, "repoId is missing");
   need(e.releases.length >= 1 && e.releases.length <= 20, "there must be 1 to 20 releases");
@@ -58,7 +103,7 @@ export function problems(e, file = "") {
   need(new Set(e.releases.map((r) => r.version)).size === e.releases.length, "a version is repeated");
   for (const r of e.releases) {
     need(VERSION.test(r.version ?? "") && /^[0-9a-f]{40}$/i.test(r.commit ?? ""), `release ${r.version}: version or commit isn't valid`);
-    need(strings(r.permissions) && r.permissions.every((p) => PERMISSIONS.includes(p)), `release ${r.version}: unknown permission`);
+    need(strings(r.permissions) && r.permissions.every((p) => PERMISSIONS.includes(p) || allowed.includes(p)), `release ${r.version}: unknown permission`);
     if (INSTALLABLE.includes(m.kind)) {
       need(releaseUrl(m.repository, r.url), `release ${r.version}: the file must be in a release of ${m.repository}`);
       need(/^[0-9a-f]{64}$/i.test(r.sha256 ?? "") && Number.isInteger(r.bytes) && r.bytes > 0 && r.bytes <= MAX_PACKAGE, `release ${r.version}: SHA-256 or size isn't valid`);
@@ -74,7 +119,7 @@ export function changes(before, after) {
   if (before.repoId !== after.repoId) out.push("the repository isn't the one approved before");
   for (const a of before.releases) {
     const b = after.releases.find((r) => r.version === a.version);
-    if (b && (a.sha256 !== b.sha256 || a.url !== b.url || a.commit !== b.commit || !same(a.permissions, b.permissions))) out.push(`version ${a.version} was already published and can't change`);
+    if (b && (a.sha256 !== b.sha256 || a.url !== b.url || a.commit !== b.commit || !same(a.permissions, b.permissions) || !same(a.dependencies ?? [], b.dependencies ?? []))) out.push(`version ${a.version} was already published and can't change`);
   }
   return out;
 }
@@ -111,9 +156,12 @@ export const snapshot = (r) => ({
 export async function check(root, base, net = { github, hash }) {
   const old = new Map(entries(base));
   const bad = [];
+  const ids = new Set(entries(root).map(([, e]) => e.manifest?.id));
   for (const [file, e] of entries(root)) {
     if (same(old.get(file), e)) continue;
     const found = [...problems(e, file), ...changes(old.get(file), e)];
+    // Importing a desktop installs its widgets, so each one has to be approved first.
+    if (e.manifest?.kind === "desktop") for (const d of e.manifest.dependencies ?? []) if (!ids.has(d.id)) found.push(`${d.id} isn't in the catalog yet: send that widget first`);
     if (!found.length) {
       const repo = await net.github(`/repos/${e.manifest.repository}`);
       if (!repo || repo.private) found.push("the repository doesn't exist or is private");
@@ -128,7 +176,6 @@ export async function check(root, base, net = { github, hash }) {
     }
     bad.push(...found.map((t) => `${file}: ${t}`));
   }
-  const ids = new Set(entries(root).map(([, e]) => e.manifest.id));
   for (const file of old.keys()) if (!existsSync(join(root, "forum/entries", file))) bad.push(`${file}: use forum/revoked.json instead of deleting an entry`);
   const revoked = read(join(root, "forum/revoked.json"));
   if (!Array.isArray(revoked) || revoked.some((r) => (!r.id && !r.sha256) || !r.reason)) bad.push("revoked.json: every item needs an id or a SHA-256, and a reason");

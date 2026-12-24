@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { build, changes, check, problems } from "./build.mjs";
 
 const example = () => JSON.parse(readFileSync(new URL("./example.json", import.meta.url), "utf8"));
-const repo = { id: 1, full_name: "example/night-notes", owner: { login: "example", avatar_url: "", type: "User" }, name: "night-notes", stargazers_count: 3, forks_count: 0, open_issues_count: 0, created_at: "", pushed_at: "", archived: false, private: false, default_branch: "main", has_issues: true, has_discussions: false };
+const repo = { id: 1, full_name: "example/night-notes", owner: { id: 5, login: "example", avatar_url: "", type: "User" }, name: "night-notes", stargazers_count: 3, forks_count: 0, open_issues_count: 0, created_at: "", pushed_at: "", archived: false, private: false, default_branch: "main", has_issues: true, has_discussions: false };
 const net = (over = {}) => ({ github: async () => repo, hash: async () => ({ sha256: example().releases[0].sha256, bytes: 2048 }), ...over });
 function folder(entry) {
   const root = mkdtempSync(join(tmpdir(), "forum-"));
@@ -112,4 +112,15 @@ test("the index keeps review dates, drops bad entries and doesn't change without
   assert.equal(read(), first);
   await build(root, new Date("2026-02-03"), net({ github: async () => { throw new Error("down"); } }));
   assert.equal(JSON.parse(read()).entries[0].snapshot.stars, 3, "numbers survive an outage");
+});
+
+test("whoever published it is known by number: a new name, a deleted account and an outage", async () => {
+  const root = folder({ ...example(), publisher: { id: 191819890, login: "BoxmanStyles", gone: false } });
+  const by = async (github) => { await build(root, new Date("2026-01-02"), net({ github })); return JSON.parse(readFileSync(join(root, "forum/catalog.json"), "utf8")).entries[0].publisher; };
+  assert.deepEqual(await by(async () => repo), { id: 5, login: "example", gone: false }, "an entry can't say who published it");
+  assert.deepEqual(await by(async () => ({ ...repo, owner: { ...repo.owner, login: "renamed" } })), { id: 5, login: "renamed", gone: false });
+  assert.equal((await by(async () => { throw new Error("down"); })).gone, false);
+  // Another repository with the same name isn't its author's.
+  assert.deepEqual(await by(async (p) => (p === "/user/5" ? { login: "again" } : { ...repo, id: 9, owner: { id: 6, login: "renamed" } })), { id: 5, login: "again", gone: false });
+  assert.deepEqual(await by(async () => null), { id: 5, login: "again", gone: true });
 });

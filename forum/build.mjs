@@ -151,7 +151,7 @@ async function hash(url, limit) {
 
 /** Same names as `RepoMeta` in Tessera. */
 export const snapshot = (r) => ({
-  id: r.id, fullName: r.full_name, owner: r.owner.login, ownerAvatar: r.owner.avatar_url, ownerType: r.owner.type, name: r.name, description: r.description ?? "", stars: r.stargazers_count, forks: r.forks_count, openIssues: r.open_issues_count,
+  id: r.id, fullName: r.full_name, owner: r.owner.login, ownerId: r.owner.id ?? 0, ownerAvatar: r.owner.avatar_url, ownerType: r.owner.type, name: r.name, description: r.description ?? "", stars: r.stargazers_count, forks: r.forks_count, openIssues: r.open_issues_count,
   language: r.language ?? "", license: r.license?.spdx_id === "NOASSERTION" ? "" : r.license?.spdx_id ?? "", topics: r.topics ?? [], createdAt: r.created_at, pushedAt: r.pushed_at, archived: r.archived, private: r.private, defaultBranch: r.default_branch, hasIssues: r.has_issues, hasDiscussions: r.has_discussions, homepage: r.homepage ?? "",
 });
 
@@ -186,6 +186,17 @@ export async function check(root, base, net = { github, hash }) {
   return bad;
 }
 
+/**
+ * The account that published an entry, by its number: it survives a change of name, and nobody can take
+ * it over with the old name. `gone` only when GitHub says that the account no longer exists.
+ */
+async function publisher(repo, old, net) {
+  if (repo?.owner?.id) return { id: repo.owner.id, login: repo.owner.login, gone: false };
+  if (!old?.id) return null;
+  const now = await net.github(`/user/${old.id}`);
+  return now ? { id: old.id, login: now.login, gone: false } : { ...old, gone: true };
+}
+
 export async function build(root, now = new Date(), net = { github }) {
   const path = join(root, "forum/catalog.json");
   const before = existsSync(path) ? read(path) : { entries: [] };
@@ -197,13 +208,15 @@ export async function build(root, now = new Date(), net = { github }) {
     if (found.length) { warnings.push(`${file} left out: ${found.join("; ")}`); continue; }
     const old = known.get(e.manifest.id);
     const releases = e.releases.map((r) => ({ ...r, reviewedAt: r.reviewedAt || old?.releases.find((o) => o.version === r.version && o.sha256 === r.sha256)?.reviewedAt || now.toISOString().slice(0, 10) }));
-    let snap = old?.snapshot ?? null;
+    let snap = old?.snapshot ?? null, by = old?.publisher ?? null;
     try {
       const repo = await net.github(`/repos/${e.manifest.repository}`);
-      if (repo && !repo.private && repo.id === e.repoId) snap = snapshot(repo);
+      const itself = repo && !repo.private && repo.id === e.repoId;
+      if (itself) snap = snapshot(repo);
       else { snap = null; warnings.push(`${file}: the repository is gone, private or changed owner`); }
+      by = await publisher(itself ? repo : null, by, net);
     } catch (x) { warnings.push(`${file}: kept the previous numbers (${x.message})`); }
-    out.push({ ...e, releases, snapshot: snap });
+    out.push({ ...e, releases, snapshot: snap, publisher: by });
   }
   const body = { schema: 1, entries: out, revoked: read(join(root, "forum/revoked.json")), featured: read(join(root, "forum/featured.json")) };
   const { snapshotAt, ...previous } = before;

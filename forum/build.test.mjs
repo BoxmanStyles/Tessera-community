@@ -66,6 +66,21 @@ test("a desktop has no permissions and its widgets are approved before it", asyn
   assert.notEqual(problems(e).length, 0);
 });
 
+test("scenes and looks of Muse only change how things look", async () => {
+  for (const kind of ["scene", "muse-look"]) {
+    const e = example();
+    Object.assign(e.manifest, { kind, permissions: [] });
+    e.releases[0].permissions = [];
+    assert.deepEqual(problems(e), []);
+    e.manifest.permissions = e.releases[0].permissions = ["export"];
+    assert.equal(problems(e).length, 1);
+  }
+  const e = example();
+  Object.assign(e.manifest, { kind: "scene", permissions: [], dependencies: [{ id: "moon-phase", version: "^1.0" }] });
+  e.releases[0].permissions = [];
+  assert.match((await check(folder(e), folder(), net()))[0], /moon-phase/);
+});
+
 test("a published version and its repository can't change", () => {
   const e = example();
   e.releases[0].sha256 = "f".repeat(64);

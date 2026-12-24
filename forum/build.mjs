@@ -7,8 +7,10 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const KINDS = ["module", "skill", "theme", "agent", "mcp", "automation", "template", "component", "project", "snippet", "asset", "workspace", "widget", "desktop"];
-const INSTALLABLE = ["module", "skill", "theme", "automation", "widget", "desktop"];
+const KINDS = ["module", "skill", "theme", "agent", "mcp", "automation", "template", "component", "project", "snippet", "asset", "workspace", "widget", "desktop", "scene", "muse-look"];
+const INSTALLABLE = ["module", "skill", "theme", "automation", "widget", "desktop", "scene", "muse-look"];
+/** Only change how Tessera looks. A scene can bring desktops, and with them widgets. */
+const LOOKS = ["desktop", "scene", "muse-look"], WITH_WIDGETS = ["desktop", "scene"];
 const PERMISSIONS = ["export", "theme", "ai", "sculta", "comfy", "pdf", "board"];
 /** Permissions of modules made with Tessera's SDK (`sdk` in the manifest), and the first Tessera that knows them. */
 const SDK_PERMISSIONS = ["storage", "export", "notifications", "workspace", "theme", "history", "board.read", "board.write", "kanban.read", "kanban.write", "folio.read", "folio.write", "ai"];
@@ -91,10 +93,10 @@ export function problems(e, file = "") {
   if (m.sdk !== undefined && m.sdk !== "") need(["module", "widget"].includes(m.kind) && /^\d{1,4}\.\d{1,4}$/.test(m.sdk) && reaches(m.minTessera, SDK_SINCE), `sdk must look like 1.0, in a module or widget, with minTessera ${SDK_SINCE.join(".")} or later`);
   const w = widget(m);
   need(!w, `widget isn't valid: ${w}`);
-  need(m.kind !== "desktop" || !m.permissions?.length, "a desktop has no permissions of its own");
+  need(!LOOKS.includes(m.kind) || !m.permissions?.length, `a ${m.kind} has no permissions of its own`);
   need(strings(m.tags) && m.tags.length <= 10 && m.tags.every((t) => /^[a-z0-9-]{1,30}$/.test(t)), "tags aren't valid");
   need(["active", "maintenance", "deprecated"].includes(m.maintenance), "maintenance isn't valid");
-  need(Array.isArray(m.dependencies) && m.dependencies.length <= (m.kind === "desktop" ? MAX_WIDGETS : 20) && m.dependencies.every((d) => ID.test(d.id ?? "") && d.id !== m.id && typeof d.version === "string" && d.version), "dependencies aren't valid");
+  need(Array.isArray(m.dependencies) && m.dependencies.length <= (WITH_WIDGETS.includes(m.kind) ? MAX_WIDGETS : 20) && m.dependencies.every((d) => ID.test(d.id ?? "") && d.id !== m.id && typeof d.version === "string" && d.version), "dependencies aren't valid");
   need(m.engines === undefined || (m.kind === "module" && Array.isArray(m.engines) && m.engines.length <= 20 && m.engines.every((d) => ID.test(d.id ?? "") && typeof d.version === "string" && d.version.length <= 60)), "engines aren't valid");
   need(strings(m.screenshots) && m.screenshots.length <= 8 && [m.icon, ...m.screenshots].filter(Boolean).every(image), "images must be on GitHub");
   need(Number.isInteger(e.repoId) && e.repoId > 0, "repoId is missing");
@@ -160,8 +162,8 @@ export async function check(root, base, net = { github, hash }) {
   for (const [file, e] of entries(root)) {
     if (same(old.get(file), e)) continue;
     const found = [...problems(e, file), ...changes(old.get(file), e)];
-    // Importing a desktop installs its widgets, so each one has to be approved first.
-    if (e.manifest?.kind === "desktop") for (const d of e.manifest.dependencies ?? []) if (!ids.has(d.id)) found.push(`${d.id} isn't in the catalog yet: send that widget first`);
+    // Importing a desktop or a scene installs its widgets, so each one has to be approved first.
+    if (WITH_WIDGETS.includes(e.manifest?.kind)) for (const d of e.manifest.dependencies ?? []) if (!ids.has(d.id)) found.push(`${d.id} isn't in the catalog yet: send that widget first`);
     if (!found.length) {
       const repo = await net.github(`/repos/${e.manifest.repository}`);
       if (!repo || repo.private) found.push("the repository doesn't exist or is private");

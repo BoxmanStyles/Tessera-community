@@ -1,0 +1,63 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "appearance",
+    "kind": "module",
+    "name": "Interface Customization",
+    "description": "Customize Virga with validated color, typography, scale, radius and layout presets. Import and export JSON themes.",
+    "version": "1.0.0",
+    "author": "Virga",
+    "license": "MIT",
+    "repository": "BoxmanStyles/Tessera-community",
+    "minTessera": "1.4.0",
+    "platforms": [
+      "any"
+    ],
+    "permissions": [
+      "export",
+      "theme"
+    ],
+    "dependencies": [],
+    "tags": [
+      "temas",
+      "colores",
+      "tipografia"
+    ],
+    "maintenance": "active",
+    "screenshots": [
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/appearance/1.png",
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/appearance/2.png"
+    ],
+    "icon": "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/appearance/icon.png",
+    "card": {
+      "description": {
+        "en": "Change the colors, type, corners and scale of Tessera and see it before you apply it. Themes are saved and shared as JSON.",
+        "es": "Cambia los colores, la letra, el redondeado y la escala de Tessera, y míralo antes de aplicarlo. Los temas se guardan y se comparten en JSON."
+      }
+    }
+  },
+  "repoId": 1505964374,
+  "addedAt": "2026-12-25",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "tag": "v1.0.0",
+      "commit": "3cf767733d14d63b35e8744e25ff7089ab129569",
+      "url": "https://github.com/BoxmanStyles/Tessera-community/releases/download/v1.0.0/appearance.virgamodule",
+      "sha256": "4005a1eb36e7613279d75b53f8afef78e6d09ac060013acbbffcc3eecd2d5866",
+      "bytes": 9467,
+      "permissions": [
+        "export",
+        "theme"
+      ],
+      "dependencies": [],
+      "minTessera": "1.4.0",
+      "maxTessera": "",
+      "platforms": [
+        "any"
+      ],
+      "reviewedAt": "",
+      "notes": ""
+    }
+  ]
+}

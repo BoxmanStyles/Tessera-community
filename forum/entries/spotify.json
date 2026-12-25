@@ -1,0 +1,93 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "spotify",
+    "kind": "module",
+    "name": "Player for Spotify",
+    "description": "Spotify Premium inside Tessera and, with your own Client ID, your library, search, queue and devices. Spotify Premium dentro de Tessera y, con tu propio Client ID, tu biblioteca, la búsqueda, la cola y los dispositivos.",
+    "version": "1.1.0",
+    "author": "Tessera",
+    "license": "MIT",
+    "repository": "BoxmanStyles/Tessera-community",
+    "minTessera": "1.6.8",
+    "platforms": [
+      "any"
+    ],
+    "permissions": [
+      "media",
+      "spotify"
+    ],
+    "dependencies": [],
+    "tags": [
+      "musica",
+      "spotify"
+    ],
+    "maintenance": "active",
+    "screenshots": [
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/spotify/1.png",
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/spotify/2.png",
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/spotify/3.png"
+    ],
+    "icon": "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/spotify/icon.png",
+    "card": {
+      "description": {
+        "en": "Spotify inside Tessera and, with your own Client ID, your library, search, queue and devices. It isn't an official Spotify product.",
+        "es": "Spotify dentro de Tessera y, con tu propio Client ID, tu biblioteca, la búsqueda, la cola y los dispositivos. No es un producto oficial de Spotify."
+      },
+      "requirements": [
+        {
+          "en": "Spotify Premium.",
+          "es": "Spotify Premium."
+        },
+        {
+          "en": "Optional: your own Client ID, to see your library. The module explains how to get it.",
+          "es": "Opcional: tu propio Client ID, para ver tu biblioteca. El módulo explica cómo obtenerlo."
+        }
+      ]
+    }
+  },
+  "repoId": 1505964374,
+  "addedAt": "2026-12-25",
+  "releases": [
+    {
+      "version": "1.1.0",
+      "tag": "v1.2.0",
+      "commit": "12f4a69cf143a0e5cef7080721b7cf85ed66de96",
+      "url": "https://github.com/BoxmanStyles/Tessera-community/releases/download/v1.2.0/spotify.virgamodule",
+      "sha256": "66223594d7c1073145976aa0517dc856a1e631b27a35cd7145b73734856ffdae",
+      "bytes": 110367,
+      "permissions": [
+        "media",
+        "spotify"
+      ],
+      "dependencies": [],
+      "minTessera": "1.6.8",
+      "maxTessera": "",
+      "platforms": [
+        "any"
+      ],
+      "reviewedAt": "",
+      "notes": ""
+    },
+    {
+      "version": "1.0.0",
+      "tag": "v1.1.0",
+      "commit": "4c2673bf6b9b68998ed5a0b08bb314a4643f4fb3",
+      "url": "https://github.com/BoxmanStyles/Tessera-community/releases/download/v1.1.0/spotify.virgamodule",
+      "sha256": "43f0326632e99182d606944b830c70430b39daa6214d1a4488a477e424c69309",
+      "bytes": 110550,
+      "permissions": [
+        "media",
+        "spotify"
+      ],
+      "dependencies": [],
+      "minTessera": "1.6.5",
+      "maxTessera": "",
+      "platforms": [
+        "any"
+      ],
+      "reviewedAt": "",
+      "notes": ""
+    }
+  ]
+}

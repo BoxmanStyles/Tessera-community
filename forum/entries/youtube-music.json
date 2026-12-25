@@ -1,0 +1,79 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "youtube-music",
+    "kind": "module",
+    "name": "Player for YouTube Music",
+    "description": "YouTube Music inside Tessera, with your session kept per profile, an optional ad blocker and its controls always at hand. YouTube Music dentro de Tessera, con tu sesión guardada por perfil, un bloqueador de anuncios opcional y sus controles siempre a mano.",
+    "version": "1.1.0",
+    "author": "Tessera",
+    "license": "MIT",
+    "repository": "BoxmanStyles/Tessera-community",
+    "minTessera": "1.6.8",
+    "platforms": [
+      "any"
+    ],
+    "permissions": [
+      "media"
+    ],
+    "dependencies": [],
+    "tags": [
+      "musica",
+      "youtube-music"
+    ],
+    "maintenance": "active",
+    "screenshots": [
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/youtube-music/1.png",
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/youtube-music/2.png"
+    ],
+    "icon": "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/youtube-music/icon.png",
+    "card": {
+      "description": {
+        "en": "YouTube Music inside Tessera, with your session kept per profile, an optional ad blocker and its controls always at hand. It isn't an official YouTube product.",
+        "es": "YouTube Music dentro de Tessera, con tu sesión guardada por perfil, un bloqueador de anuncios opcional y sus controles siempre a mano. No es un producto oficial de YouTube."
+      }
+    }
+  },
+  "repoId": 1505964374,
+  "addedAt": "2026-12-25",
+  "releases": [
+    {
+      "version": "1.1.0",
+      "tag": "v1.2.0",
+      "commit": "12f4a69cf143a0e5cef7080721b7cf85ed66de96",
+      "url": "https://github.com/BoxmanStyles/Tessera-community/releases/download/v1.2.0/youtube-music.virgamodule",
+      "sha256": "0c63abb9b31a8dd80e3563a235b79311927813ec4819d12d77ebced6e477afc5",
+      "bytes": 91192,
+      "permissions": [
+        "media"
+      ],
+      "dependencies": [],
+      "minTessera": "1.6.8",
+      "maxTessera": "",
+      "platforms": [
+        "any"
+      ],
+      "reviewedAt": "",
+      "notes": ""
+    },
+    {
+      "version": "1.0.0",
+      "tag": "v1.1.0",
+      "commit": "4c2673bf6b9b68998ed5a0b08bb314a4643f4fb3",
+      "url": "https://github.com/BoxmanStyles/Tessera-community/releases/download/v1.1.0/youtube-music.virgamodule",
+      "sha256": "f88a4a57c5d69d4a4d065aacd5f17e65906970c0ae770e41952b5589d78eb83e",
+      "bytes": 91474,
+      "permissions": [
+        "media"
+      ],
+      "dependencies": [],
+      "minTessera": "1.6.5",
+      "maxTessera": "",
+      "platforms": [
+        "any"
+      ],
+      "reviewedAt": "",
+      "notes": ""
+    }
+  ]
+}

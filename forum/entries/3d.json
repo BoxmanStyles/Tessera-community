@@ -1,0 +1,77 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "3d",
+    "kind": "module",
+    "name": "Sculta Studio",
+    "description": "Generate and edit 3D geometry using text, image references and existing meshes. Export for games, CAD and 3D printing.",
+    "version": "1.0.0",
+    "author": "Virga",
+    "license": "MIT",
+    "repository": "BoxmanStyles/Tessera-community",
+    "minTessera": "1.4.0",
+    "platforms": [
+      "any"
+    ],
+    "permissions": [
+      "export",
+      "ai",
+      "sculta"
+    ],
+    "dependencies": [],
+    "tags": [
+      "3d",
+      "cad",
+      "sculta",
+      "impresion-3d"
+    ],
+    "maintenance": "active",
+    "screenshots": [
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/3d/1.png",
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/3d/2.png",
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/3d/3.png"
+    ],
+    "icon": "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/3d/icon.png",
+    "card": {
+      "description": {
+        "en": "Model 3D objects by describing them, from reference images or from a mesh you already have. Turn the model around, edit its script and export it for games, CAD or 3D printing.",
+        "es": "Modela objetos 3D describiéndolos, con imágenes de referencia o a partir de una malla que ya tengas. Gira el modelo, edita su script y expórtalo para juegos, CAD o impresión 3D."
+      },
+      "requirements": [
+        {
+          "en": "Windows, for the Sculta 0.4.7 engine that Tessera downloads apart.",
+          "es": "Windows, para el motor Sculta 0.4.7 que Tessera descarga aparte."
+        },
+        {
+          "en": "An AI model set up in Tessera to create from a description. Scripts work without it.",
+          "es": "Un modelo de IA configurado en Tessera para crear a partir de una descripción. Los scripts funcionan sin él."
+        }
+      ]
+    }
+  },
+  "repoId": 1505964374,
+  "addedAt": "2026-12-25",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "tag": "v1.0.0",
+      "commit": "3cf767733d14d63b35e8744e25ff7089ab129569",
+      "url": "https://github.com/BoxmanStyles/Tessera-community/releases/download/v1.0.0/3d.virgamodule",
+      "sha256": "6f53573999c781ed96fce05e314fa02618db79a209dee3c6ee361bb293b0fc35",
+      "bytes": 689950,
+      "permissions": [
+        "export",
+        "ai",
+        "sculta"
+      ],
+      "dependencies": [],
+      "minTessera": "1.4.0",
+      "maxTessera": "",
+      "platforms": [
+        "any"
+      ],
+      "reviewedAt": "",
+      "notes": ""
+    }
+  ]
+}

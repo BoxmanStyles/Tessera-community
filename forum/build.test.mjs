@@ -26,6 +26,11 @@ test("the example is valid and common mistakes are found", () => {
   assert.equal(problems(example(), "other.json").length, 1);
 });
 
+test("the first modules keep their permissions, with the ones for music", () => {
+  const e = example(); e.manifest.permissions = e.releases[0].permissions = ["media", "spotify"];
+  assert.deepEqual(problems(e), []);
+});
+
 test("modules made with the SDK have their own permissions and need a Tessera that knows them", () => {
   const sdk = (over = {}) => { const e = example(); Object.assign(e.manifest, { sdk: "1.0", minTessera: "1.5.0", permissions: ["storage", "board.write"], ...over }); e.releases[0].permissions = e.manifest.permissions; return e; };
   assert.deepEqual(problems(sdk()), []);

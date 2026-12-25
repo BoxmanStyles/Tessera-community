@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wikipedia Offline">
+  <rect width="64" height="64" rx="14" fill="#151411"/>
+  <path d="M32 21c-5-5-12-7-20-7v31c8 0 15 2 20 7 5-5 12-7 20-7V14c-8 0-15 2-20 7z" fill="#F4F0E7"/>
+  <path d="M32 21v31" stroke="#151411" stroke-width="2.4"/>
+  <path d="M17 23c4 .3 7 1.200 10 3M17 31c4 .3 7 1.200 10 3" fill="none" stroke="#ABA79D" stroke-width="2.600" stroke-linecap="round"/>
+  <path d="M43 20v14m-5.500-5 5.500 5.500L48.500 29" fill="none" stroke="#C65B21" stroke-width="3.800" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

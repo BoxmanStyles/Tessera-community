@@ -13,8 +13,10 @@ const INSTALLABLE = ["module", "skill", "theme", "automation", "widget", "deskto
 const LOOKS = ["desktop", "scene", "muse-look"], WITH_WIDGETS = ["desktop", "scene"];
 const PERMISSIONS = ["export", "theme", "ai", "sculta", "comfy", "pdf", "board"];
 /** Permissions of modules made with Tessera's SDK (`sdk` in the manifest), and the first Tessera that knows them. */
-const SDK_PERMISSIONS = ["storage", "export", "notifications", "workspace", "theme", "history", "board.read", "board.write", "kanban.read", "kanban.write", "folio.read", "folio.write", "ai"];
+const SDK_PERMISSIONS = ["storage", "export", "notifications", "workspace", "theme", "history", "board.read", "board.write", "kanban.read", "kanban.write", "folio.read", "folio.write", "ai", "actions", "web", "engines", "documents", "library", "context.read", "context.write"];
 const SDK_SINCE = [1, 5, 0];
+/** The first Tessera that knows `provides`, which came in SDK 1.3. */
+const PROVIDES_SINCE = [1, 6, 8];
 /** Widgets for Home came in SDK 1.1. A desktop can use up to 60, and each one is a dependency. */
 const CELLS = 24, MAX_WIDGETS = 60;
 const MAX_PACKAGE = 32 * 1024 * 1024;
@@ -68,6 +70,36 @@ function widget(m) {
   return bad ? `settings ${bad?.key}` : "";
 }
 
+/** A name anyone can reach: no address, no port, nothing of a local network. */
+const publicHost = (h) => typeof h === "string" && h.length <= 253 && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?=[a-z0-9-]*[a-z])[a-z0-9-]{1,63}$/.test(h) && !["local", "localhost", "internal", "lan", "home", "arpa", "test", "example", "invalid"].includes(h.split(".").at(-1));
+/** What is wrong with the `provides` block, or "". Same rules as provides.rs. Which jobs exist, only Tessera knows. */
+function provides(m) {
+  const p = m.provides, has = (x) => Array.isArray(m.permissions) && m.permissions.includes(x);
+  if (p === undefined) return has("web") || has("engines") ? "web and engines need their list" : "";
+  if (m.kind !== "module") return `kind ${m.kind}`;
+  if (!only(p, ["commands", "tools", "hosts", "jobs", "files"])) return "unknown fields";
+  const [major, minor] = String(m.sdk ?? "").split(".").map(Number);
+  if (!(major > 1 || (major === 1 && minor >= 3)) || !reaches(m.minTessera, PROVIDES_SINCE)) return `it needs sdk 1.3 and minTessera ${PROVIDES_SINCE.join(".")}`;
+  const { commands = [], tools = [], hosts = [], jobs = [], files = [] } = p;
+  if (![commands, tools, hosts, jobs, files].every(Array.isArray)) return "lists";
+  const once = (l) => new Set(l).size === l.length, word = (s, sep) => typeof s === "string" && new RegExp(`^[a-z][a-z0-9${sep}]{0,30}[a-z0-9]$`).test(s);
+  if (tools.length > 24 || !once(tools.map((x) => x?.name)) || !tools.every((x) => only(x, ["name", "title", "description", "input", "effect"]) && word(x.name, "_") && `mod_${m.id}_${x.name}`.length <= 64 && words(x.title, 60) && text(x.description, 600) && x.input?.type === "object" && JSON.stringify(x.input).length <= 8192 && ["read", "send", "write"].includes(x.effect))) return "tools";
+  if (commands.length > 12 || !once(commands.map((x) => x?.name)) || !commands.every((x) => only(x, ["name", "about", "takes", "tool"]) && word(x.name, "-") && words(x.about, 100) && (x.takes === undefined || words(x.takes, 80)) && (!x.tool || tools.some((t) => t.name === x.tool && t.input?.properties?.input?.type === "string")))) return "commands";
+  if (files.length > 8 || !once(files.map((x) => x?.name)) || (files.length && !has("documents")) || !files.every((x) => only(x, ["name", "title", "types"]) && word(x.name, "-") && words(x.title, 40) && strings(x.types) && x.types.length >= 1 && x.types.length <= 40 && x.types.every((t) => /^[a-z0-9]{1,12}$/.test(t)))) return "files";
+  if (hosts.length > 4 || !once(hosts.map((x) => x?.host)) || !hosts.every((x) => only(x, ["host", "about", "auth"]) && publicHost(x.host) && words(x.about, 120) && ["none", "bearer"].includes(x.auth))) return "hosts";
+  if (!strings(jobs) || jobs.length > 24 || !once(jobs)) return "jobs";
+  if (!!hosts.length !== has("web") || !!jobs.length !== has("engines")) return "hosts go with the permission web, and jobs with engines";
+  return "";
+}
+
+/** What is wrong with the `card` block, or "". Same rules as card.rs. */
+function card(c) {
+  if (c === undefined) return "";
+  if (!c || typeof c !== "object" || Array.isArray(c)) return "card";
+  if (c.description !== undefined && !words(c.description, 600)) return "description";
+  return ["requirements", "setup"].find((k) => c[k] !== undefined && !(Array.isArray(c[k]) && c[k].length <= 10 && c[k].every((l) => words(l, 300)))) ?? "";
+}
+
 /** Every problem of an entry, as sentences. Empty = valid. */
 export function problems(e, file = "") {
   const out = [];
@@ -93,6 +125,10 @@ export function problems(e, file = "") {
   if (m.sdk !== undefined && m.sdk !== "") need(["module", "widget"].includes(m.kind) && /^\d{1,4}\.\d{1,4}$/.test(m.sdk) && reaches(m.minTessera, SDK_SINCE), `sdk must look like 1.0, in a module or widget, with minTessera ${SDK_SINCE.join(".")} or later`);
   const w = widget(m);
   need(!w, `widget isn't valid: ${w}`);
+  const b = provides(m);
+  need(!b, `provides isn't valid: ${b}`);
+  const c = card(m.card);
+  need(!c, `card isn't valid: ${c}`);
   need(!LOOKS.includes(m.kind) || !m.permissions?.length, `a ${m.kind} has no permissions of its own`);
   need(strings(m.tags) && m.tags.length <= 10 && m.tags.every((t) => /^[a-z0-9-]{1,30}$/.test(t)), "tags aren't valid");
   need(["active", "maintenance", "deprecated"].includes(m.maintenance), "maintenance isn't valid");
@@ -101,7 +137,7 @@ export function problems(e, file = "") {
   need(strings(m.screenshots) && m.screenshots.length <= 8 && [m.icon, ...m.screenshots].filter(Boolean).every(image), "images must be on GitHub");
   need(Number.isInteger(e.repoId) && e.repoId > 0, "repoId is missing");
   need(e.releases.length >= 1 && e.releases.length <= 20, "there must be 1 to 20 releases");
-  need(e.releases[0]?.version === m.version && same(e.releases[0]?.permissions, m.permissions), "the first release must match the manifest");
+  need(e.releases[0]?.version === m.version && same(e.releases[0]?.permissions, m.permissions) && same(e.releases[0]?.provides, m.provides), "the first release must match the manifest");
   need(new Set(e.releases.map((r) => r.version)).size === e.releases.length, "a version is repeated");
   for (const r of e.releases) {
     need(VERSION.test(r.version ?? "") && /^[0-9a-f]{40}$/i.test(r.commit ?? ""), `release ${r.version}: version or commit isn't valid`);
@@ -121,7 +157,7 @@ export function changes(before, after) {
   if (before.repoId !== after.repoId) out.push("the repository isn't the one approved before");
   for (const a of before.releases) {
     const b = after.releases.find((r) => r.version === a.version);
-    if (b && (a.sha256 !== b.sha256 || a.url !== b.url || a.commit !== b.commit || !same(a.permissions, b.permissions) || !same(a.dependencies ?? [], b.dependencies ?? []))) out.push(`version ${a.version} was already published and can't change`);
+    if (b && (a.sha256 !== b.sha256 || a.url !== b.url || a.commit !== b.commit || !same(a.permissions, b.permissions) || !same(a.provides, b.provides) || !same(a.dependencies ?? [], b.dependencies ?? []))) out.push(`version ${a.version} was already published and can't change`);
   }
   return out;
 }

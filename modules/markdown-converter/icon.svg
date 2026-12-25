@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Convertidor a Markdown">
+  <rect width="64" height="64" rx="14" fill="#151411"/>
+  <path d="M14 14h17l7 7v9h-6v20H14z" fill="#F4F0E7"/>
+  <path d="M31 14v7h7z" fill="#ABA79D"/>
+  <path d="M19 27h10M19 33h8M19 39h8" stroke="#151411" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M36 50V35l6 7 6-7v15M56 35v14m-4-4 4 5 4-5" transform="translate(-4 0)" fill="none" stroke="#FF854B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -52,6 +52,24 @@ test("a widget says its room and settings within limits", () => {
   for (const bad of [{ sdk: "1.0" }, { widget: undefined }, { kind: "module" }]) assert.notEqual(problems(widget({}, bad)).length, 0, JSON.stringify(bad));
 });
 
+test("the words for its page have limits", () => {
+  const entry = (card) => { const e = example(); e.manifest.card = card; return e; };
+  assert.deepEqual(problems(entry({ description: { en: "Reads", es: "Lee" }, requirements: ["8 GB"], setup: [{ en: "Open", es: "Abre" }] })), []);
+  for (const bad of ["x", { description: "x".repeat(601) }, { requirements: [" "] }, { setup: Array(11).fill("a") }, { setup: ["a\u202eb"] }, { setup: [{ en: "Open" }] }]) assert.notEqual(problems(entry(bad)).length, 0, JSON.stringify(bad));
+});
+
+test("what a module brings is reviewed with it", () => {
+  const provides = { commands: [{ name: "wiki", about: "Search", tool: "search" }], tools: [{ name: "search", title: { en: "Search", es: "Buscar" }, description: "Searches.", input: { type: "object", properties: { input: { type: "string" } } }, effect: "read" }], hosts: [{ host: "api.site.com", about: "Data", auth: "none" }] };
+  const entry = (over = {}, manifest = {}) => { const e = example(); Object.assign(e.manifest, { sdk: "1.3", minTessera: "1.6.8", permissions: ["web"], provides: { ...provides, ...over }, ...manifest }); Object.assign(e.releases[0], { permissions: e.manifest.permissions, provides: e.manifest.provides }); return e; };
+  assert.deepEqual(problems(entry()), []);
+  const host = (h) => ({ hosts: [{ host: h, about: "Data", auth: "none" }] });
+  for (const bad of [host("127.0.0.1"), host("printer.local"), host("*.site.com"), host("site.com:8080"), host("Site.com"), { other: [] }, { tools: [] }, { tools: [{ ...provides.tools[0], effect: "admin" }] }, { commands: [{ name: "Wiki", about: "x" }] }, { jobs: ["x.y"] }, { hosts: [] }]) assert.notEqual(problems(entry(bad)).length, 0, JSON.stringify(bad));
+  for (const bad of [{ sdk: "1.2" }, { minTessera: "1.6.7" }, { kind: "widget" }, { provides: undefined }]) assert.notEqual(problems(entry({}, bad)).length, 0, JSON.stringify(bad));
+  const hidden = entry(); hidden.releases[0].provides = undefined;
+  assert.notEqual(problems(hidden).length, 0);
+  assert.equal(changes(entry(), entry(host("other.site.com"))).length, 1);
+});
+
 test("a desktop has no permissions and its widgets are approved before it", async () => {
   const e = example();
   Object.assign(e.manifest, { kind: "desktop", permissions: [], dependencies: [{ id: "moon-phase", version: "^1.0" }] });

@@ -1,0 +1,112 @@
+[
+  {
+    "manifest": {
+      "id": "3d",
+      "name": "Sculta Studio",
+      "description": "Generate and edit 3D geometry using text, image references and existing meshes. Export for games, CAD and 3D printing.",
+      "version": "1.0.0",
+      "author": "Virga",
+      "kind": "studio",
+      "capabilities": [
+        "export",
+        "ai",
+        "sculta"
+      ],
+      "skill": "Sculta Studio: MCP action sculta.render accepts {script,format?,unit?,view?}; call it with Sculta-Pipe source to update the interactive model and return diagnostics. Use a name assignment with chained operations, e.g. body = box(1,2,0.2) | cut(cyl(0.1,0.4)); name independent parts separately and prefix construction-only helpers with _. Select metres for games, mm for printing, use GLB for games and STL/3MF for print. Make cutters cross target faces, keep topology manifold, avoid accidental overlap, use real-world dimensions and grounded pivots. Existing scripts are complete scene definitions; preserve independent parts, named materials, and unrelated dimensions when iterating. Use an imported mesh chosen in the module via load(\"reference.glb\") / reference.obj / reference.stl. Do not access other file paths or run Shell instructions. Images provide shape and proportion references, not guaranteed exact dimensions. Material factors support color, metallic and roughness. Inspect diagnostics and preview before export."
+    },
+    "url": "https://github.com/BoxmanStyles/Virga-community/releases/download/v1.0.0/3d.virgamodule",
+    "sha256": "6f53573999c781ed96fce05e314fa02618db79a209dee3c6ee361bb293b0fc35",
+    "bytes": 689950
+  },
+  {
+    "manifest": {
+      "id": "appearance",
+      "name": "Interface Customization",
+      "description": "Customize Virga with validated color, typography, scale, radius and layout presets. Import and export JSON themes.",
+      "version": "1.0.0",
+      "author": "Virga",
+      "kind": "studio",
+      "capabilities": [
+        "export",
+        "theme"
+      ],
+      "skill": "Apply user-approved visual settings with validated JSON tokens; custom JavaScript and network access are unavailable."
+    },
+    "url": "https://github.com/BoxmanStyles/Virga-community/releases/download/v1.0.0/appearance.virgamodule",
+    "sha256": "4005a1eb36e7613279d75b53f8afef78e6d09ac060013acbbffcc3eecd2d5866",
+    "bytes": 9467
+  },
+  {
+    "manifest": {
+      "id": "images",
+      "name": "Image Studio",
+      "description": "Generate images and storyboards using ComfyUI, with optional AI prompt direction.",
+      "version": "1.0.0",
+      "author": "Virga",
+      "kind": "studio",
+      "capabilities": [
+        "export",
+        "ai",
+        "comfy",
+        "board"
+      ],
+      "skill": "Image Studio generates via local ComfyUI with SD/SDXL checkpoints. Open the installed module before calling community_run. image.plan {prompt,count,provider,model,sequence} drafts editable image prompts. image.generate {prompt,shots?,checkpoint?,port?,width?,height?,steps?,cfg?,count?,seed?,negative?,draft?,denoise?,references?,board?} renders one to six images asynchronously. image.status {} checks progress, image.storyboard {} sends completed selected images to Board. Choose an installed checkpoint; use consistent seeds and subject, setting and palette for sequences; preserve source reference and prompt. Use PNG for alpha/lossless, WebP for compact previews, JPEG only for photos. The director can use Claude Code, Codex, Antigravity, local or free provider; it plans prompts while ComfyUI generates pixels. Do not claim a render completed until image.status reports it. Never send references to an online AI provider without the user's approval."
+    },
+    "url": "https://github.com/BoxmanStyles/Virga-community/releases/download/v1.0.0/images.virgamodule",
+    "sha256": "ba3f57d4d32cf260d81ca8d010b1aab7be0095b04b0936cca695b7efe193f276",
+    "bytes": 36381
+  },
+  {
+    "manifest": {
+      "id": "pdf",
+      "name": "PDF Studio",
+      "description": "Edit PDFs offline and connect to a local Stirling PDF instance for conversion and additional tools.",
+      "version": "1.0.0",
+      "author": "Virga",
+      "kind": "studio",
+      "capabilities": [
+        "export",
+        "pdf"
+      ],
+      "skill": "Open PDF Studio and select files before using community_run. pdf.list returns the available local operations and Stirling endpoints. pdf.stirling accepts an endpoint and fields for explicitly selected files. Use the local actions listed by pdf.list, preserve original files, and check outputs before exporting."
+    },
+    "url": "https://github.com/BoxmanStyles/Virga-community/releases/download/v1.0.0/pdf.virgamodule",
+    "sha256": "209e28e52ada5407caad9d638cf3d1f92f35a37c385b90b0c889f21102b5a799",
+    "bytes": 3317117
+  },
+  {
+    "manifest": {
+      "id": "spotify",
+      "name": "Player for Spotify",
+      "description": "Spotify Premium inside Tessera and, with your own Client ID, your library, search, queue and devices. Spotify Premium dentro de Tessera y, con tu propio Client ID, tu biblioteca, la búsqueda, la cola y los dispositivos.",
+      "version": "1.1.0",
+      "author": "Tessera",
+      "kind": "music",
+      "capabilities": [
+        "media",
+        "spotify"
+      ],
+      "skill": ""
+    },
+    "url": "https://github.com/BoxmanStyles/Tessera-community/releases/download/v1.2.0/spotify.virgamodule",
+    "sha256": "66223594d7c1073145976aa0517dc856a1e631b27a35cd7145b73734856ffdae",
+    "bytes": 110367
+  },
+  {
+    "manifest": {
+      "id": "youtube-music",
+      "name": "Player for YouTube Music",
+      "description": "YouTube Music inside Tessera, with your session kept per profile, an optional ad blocker and its controls always at hand. YouTube Music dentro de Tessera, con tu sesión guardada por perfil, un bloqueador de anuncios opcional y sus controles siempre a mano.",
+      "version": "1.1.0",
+      "author": "Tessera",
+      "kind": "music",
+      "capabilities": [
+        "media"
+      ],
+      "skill": ""
+    },
+    "url": "https://github.com/BoxmanStyles/Tessera-community/releases/download/v1.2.0/youtube-music.virgamodule",
+    "sha256": "0c63abb9b31a8dd80e3563a235b79311927813ec4819d12d77ebced6e477afc5",
+    "bytes": 91192
+  }
+]

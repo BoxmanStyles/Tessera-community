@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Perplexity">
+  <rect width="64" height="64" rx="14" fill="#151411"/>
+  <path d="M14 16h24M14 26h17M14 36h11M14 46h8" stroke="#F4F0E7" stroke-width="3.600" stroke-linecap="round"/>
+  <circle cx="39" cy="38" r="10" fill="none" stroke="#C65B21" stroke-width="4"/>
+  <path d="m46.500 45.500 6 6" stroke="#C65B21" stroke-width="4.600" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "deployments",
+  "kind": "tool",
+  "name": "Despliegues",
+  "description": "Publica un sitio estático en una carpeta de este PC o en GitHub Pages. Ves cada archivo antes de que salga, las claves y los archivos privados se quedan fuera, y puedes volver a la versión anterior.",
+  "version": "1.0.0",
+  "author": "Tessera",
+  "license": "MIT",
+  "repository": "BoxmanStyles/Tessera-community",
+  "minTessera": "1.9.0",
+  "permissions": [],
+  "dependencies": [],
+  "maintenance": "active",
+  "language": "es",
+  "screenshots": [],
+  "platforms": [
+    "windows"
+  ],
+  "tags": [
+    "github-pages",
+    "sitio-web",
+    "publicar",
+    "deploy"
+  ],
+  "card": {
+    "description": {
+      "en": "Publish a static site to a folder on this PC or to GitHub Pages. You see every file before it goes, keys and private files stay out, and you can go back to the previous version.",
+      "es": "Publica un sitio estático en una carpeta de este PC o en GitHub Pages. Ves cada archivo antes de que salga, las claves y los archivos privados se quedan fuera, y puedes volver a la versión anterior."
+    },
+    "requirements": [
+      {
+        "en": "Tessera 1.9.0 or later.",
+        "es": "Tessera 1.9.0 o posterior."
+      },
+      {
+        "en": "For GitHub Pages, your GitHub account connected in Forum and a repository of yours. A private one needs a paid plan.",
+        "es": "Para GitHub Pages, tu cuenta de GitHub conectada en Forum y un repositorio tuyo. Uno privado necesita un plan de pago."
+      }
+    ],
+    "setup": [
+      {
+        "en": "Build your site and choose its output folder, the one with index.html.",
+        "es": "Genera tu sitio y elige su carpeta de salida, la que tiene index.html."
+      },
+      {
+        "en": "Choose the destination and review the files.",
+        "es": "Elige el destino y revisa los archivos."
+      },
+      {
+        "en": "Press Publish and confirm.",
+        "es": "Pulsa Publicar y confirma."
+      }
+    ]
+  }
+}

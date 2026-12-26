@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "tool": "deploy",
+  "version": "1.0.0",
+  "minTessera": "1.9.0",
+  "targets": [
+    "test",
+    "production",
+    "pages"
+  ],
+  "extensions": [
+    "html",
+    "css",
+    "js",
+    "mjs",
+    "svg",
+    "png",
+    "jpg",
+    "jpeg",
+    "webp",
+    "ico",
+    "woff",
+    "woff2",
+    "gif",
+    "avif",
+    "wasm",
+    "ttf",
+    "otf",
+    "webmanifest"
+  ]
+}

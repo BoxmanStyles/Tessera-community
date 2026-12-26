@@ -7,10 +7,10 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const KINDS = ["module", "skill", "theme", "agent", "mcp", "automation", "template", "component", "project", "snippet", "asset", "workspace", "widget", "desktop", "scene", "muse-look"];
-const INSTALLABLE = ["module", "skill", "theme", "automation", "widget", "desktop", "scene", "muse-look"];
+const KINDS = ["module", "skill", "theme", "agent", "mcp", "automation", "template", "component", "project", "snippet", "asset", "workspace", "widget", "desktop", "scene", "muse-look", "library", "tool"];
+const INSTALLABLE = ["module", "skill", "theme", "automation", "widget", "desktop", "scene", "muse-look", "library", "tool"];
 /** Only change how Tessera looks. A scene can bring desktops, and with them widgets. */
-const LOOKS = ["desktop", "scene", "muse-look"], WITH_WIDGETS = ["desktop", "scene"];
+const LOOKS = ["desktop", "scene", "muse-look", "library", "tool"], WITH_WIDGETS = ["desktop", "scene"];
 const PERMISSIONS = ["export", "theme", "ai", "sculta", "comfy", "pdf", "board", "media", "spotify"];
 /** Permissions of modules made with Tessera's SDK (`sdk` in the manifest), and the first Tessera that knows them. */
 const SDK_PERMISSIONS = ["storage", "export", "notifications", "workspace", "theme", "history", "board.read", "board.write", "kanban.read", "kanban.write", "folio.read", "folio.write", "ai", "actions", "web", "engines", "documents", "library", "context.read", "context.write"];

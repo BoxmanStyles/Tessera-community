@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "tool": "database",
+  "version": "1.0.0",
+  "minTessera": "1.9.0",
+  "engines": [
+    "sqlite",
+    "pg"
+  ],
+  "queries": [
+    {
+      "title": "SQLite · Tablas e índices",
+      "sql": "SELECT type, name, tbl_name FROM sqlite_master ORDER BY type, name",
+      "engine": "sqlite"
+    },
+    {
+      "title": "PostgreSQL · Esquemas",
+      "sql": "SELECT schema_name FROM information_schema.schemata ORDER BY schema_name",
+      "engine": "pg"
+    }
+  ]
+}

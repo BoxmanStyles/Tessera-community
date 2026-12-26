@@ -52,7 +52,7 @@
   /** Opens an article: in this tab when it comes from a link, in one of its own when it doesn't. */
   W.read = async (to, { fresh = false, behind = false, from } = {}) => {
     const here = W.tabs[W.tab], same = W.tabs.findIndex((x) => x.library === to.library && x.path === to.path && to.path);
-    const tab = { library: to.library, path: to.path, title: to.title || W.lib(to.library)?.title || "…", go: to.go };
+    const tab = { library: to.library, path: to.path, title: to.title || W.lib(to.library)?.title || "…", go: to.go, y: to.y };
     if (from && !fresh && here) { here.back = [...(here.back ?? []), { library: here.library, path: here.path, title: here.title, y: from }].slice(-30); Object.assign(here, tab, { y: 0 }); }
     else if (same >= 0) { if (behind) return; W.tab = same; if (to.go) W.tabs[same].go = to.go; }
     else { W.tabs.push(tab); if (W.tabs.length > 12) { W.tabs.shift(); W.tab--; } if (!behind) W.tab = W.tabs.length - 1; }
@@ -98,7 +98,7 @@
     return { ...p, text: part || p.text, partial: !!part };
   }
   const stamp = () => { const d = new Date(), z = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}.${z(d.getMinutes())}.${z(d.getSeconds())}`; };
-  async function toFolio(title, text) { const path = `Wikipedia Offline/${W.file(title)} (${stamp()}).md`; await tessera.folio.write(path, text).catch((e) => { throw e?.code === "unavailable" ? new Error(t("x.folio")) : e; }); toast(t("folio.done", { x: path }), "success"); }
+  async function toFolio(title, text) { const path = `Biblioteca Offline/${W.file(title)} (${stamp()}).md`; await tessera.folio.write(path, text).catch((e) => { throw e?.code === "unavailable" ? new Error(t("x.folio")) : e; }); toast(t("folio.done", { x: path }), "success"); }
 
   function show(title, node, tools = []) {
     desk = h("section", { class: "desk panel", "aria-label": title, tabindex: "-1" }, h("div", { class: "row" }, h("h2", { class: "grow" }, title), W.tool("x", t("close"), () => { stop?.abort(); desk?.remove(); desk = null; })), node, tools.length ? h("div", { class: "row" }, ...tools) : null);
@@ -161,7 +161,7 @@
     return box;
   }
   function select() { const s = getSelection(), text = document.querySelector(".text"); part = s && !s.isCollapsed && text?.contains(s.anchorNode) && text.contains(s.focusNode) ? s.toString().trim() : ""; if (part.length < 20) part = ""; }
-  document.addEventListener("pointerdown", (e) => { for (const d of document.querySelectorAll("details.menu[open]")) if (!d.contains(e.target)) d.open = false; });
+  document.addEventListener("pointerdown", (e) => { if (!e.target.closest("dialog")) for (const d of document.querySelectorAll("details.menu[open]")) if (!d.contains(e.target)) d.open = false; });
 
   // ---------- how it is read ----------
   W.dress = () => {
@@ -200,33 +200,45 @@
     paintMark();
     const focus = W.tool("focus", t("focus"), () => W.focusMode(), { on: document.documentElement.hasAttribute("data-focus") }); focus.id = "focus";
     const long = p.sections.length > 1;
-    const lib = W.lib(p.library);
+    const lib = W.lib(p.library), step = await steps(p, lib);
     const art = h("article", { class: "reading", onclick: click, onauxclick: (e) => e.button === 1 && click(e) },
-      h("header", null, h("h1", { tabindex: "-1", lang: p.language }, p.title), h("p", { class: "muted" }, [lib?.title, W.language(p.language), t("edition", { date: W.date(p.edition) })].filter(Boolean).join(" · "))),
+      h("header", null, h("h1", { tabindex: "-1", lang: p.language }, p.title), h("p", { class: "muted" }, [lib?.title, step.all ? t("chapter.of", { n: step.n + 1, m: W.n(step.all) }) : W.language(p.language), p.page ? t("page", { n: p.page }) : "", step.own ? "" : W.edition(W.lib(p.library), p.edition)].filter(Boolean).join(" · "))),
       long ? h("details", { class: "toc-narrow panel" }, h("summary", null, t("toc")), toc()) : null,
       body(p),
       p.related.length ? h("section", { class: "related" }, h("h2", null, t("related")), h("div", { class: "row" }, ...p.related.map((r) => h("a", { href: "#", class: "chip", "data-page": r.path }, r.title)))) : null,
+      step.previous || step.next ? h("nav", { class: "steps", "aria-label": t("chapters.nav") }, ...[["previous", "back"], ["next", "next"]].map(([k, icon]) => step[k] ? h("button", { class: k, onclick: () => W.read({ library: p.library, path: step[k].path, title: step[k].title }, { from: W.scroller().scrollTop || 1 }) }, W.icon(icon), h("span", null, h("small", null, t(`chapter.${k}`)), step[k].title)) : h("span"))) : null,
       h("footer", null,
-        h("p", null, t(p.license ? "licence" : "licence.none", { who: p.attribution, licence: p.license }), p.url ? [" ", t("licence.where"), " ", h("a", { href: "#", "data-out": p.url }, p.url)] : null),
-        p.pictures ? h("p", null, t("licence.media")) : null, h("p", null, t("offline", { edition: t("edition", { date: W.date(p.edition) }) }))));
+        h("p", null, W.rights(p), p.url ? [" ", W.where(p), " ", h("a", { href: "#", "data-out": p.url }, p.url)] : null),
+        p.pictures ? h("p", null, t("licence.media")) : null, h("p", null, t("offline", { edition: W.edition(W.lib(p.library), p.edition) }))));
     W.after = () => {
       if (desk) art.querySelector("header").after(desk);
       if (tab.go) { jump(tab.go); delete tab.go; } else W.scroller().scrollTo(0, tab.y || 0);
-      spy(art);
+      spy(art, p, step);
     };
     return h("div", { class: `reader${long ? " with-toc" : ""}` },
       long ? h("nav", { class: "toc", "aria-label": t("toc") }, h("h2", null, t("toc")), toc()) : null,
-      h("div", { class: "column" }, h("div", { class: "tools", role: "toolbar", "aria-label": t("use") }, W.tool("back", t("back"), W.back, { cls: tab.back?.length ? "" : "gone" }), h("span", { class: "grow" }), menu(), mark, W.tool("look", t("look"), W.lookBox), focus), art));
+      h("div", { class: "column" }, h("div", { class: "tools", role: "toolbar", "aria-label": t("use") }, W.tool("back", t("back"), W.back, { cls: tab.back?.length ? "" : "gone" }), lib ? W.tool("list", t("book.contents"), () => W.go("book", p.library)) : null, h("span", { class: "grow" }), menu(), mark, W.tool("look", t("look"), W.lookBox), focus), art));
   };
+
+  /** The chapter before and the one after, and how many there are. */
+  async function steps(p, lib) {
+    if (p.chapters) return { own: true, n: p.chapter, all: p.chapters, previous: p.previous, next: p.next };
+    if (lib?.source !== "docs") return { n: -1, all: 0 };
+    const all = ((await W.contents(p.library).catch(() => null))?.chapters ?? []).filter((c) => c.path), n = all.findIndex((c) => c.path === p.path);
+    return n < 0 ? { n, all: 0 } : { n, all: all.length, previous: all[n - 1], next: all[n + 1] };
+  }
 
   /** Marks in the contents the section on screen, and remembers how far it was read. */
   let wait = 0;
-  function spy(art) {
+  function spy(art, p, step) {
     const box = W.scroller(), heads = [...art.querySelectorAll(".text :is(h2, h3)[id]")], tab = W.tabs[W.tab];
     const see = () => {
       wait = 0;
       if (!art.isConnected) return box.removeEventListener("scroll", hear);
-      tab.y = Math.round(box.scrollTop); W.save();
+      tab.y = Math.round(box.scrollTop);
+      const text = art.querySelector(".text"), end = text.offsetTop + text.offsetHeight - box.clientHeight;
+      W.placed(p, end <= 0 ? 1 : box.scrollTop / end, step.n, step.all);
+      const place = W.places[p.library]; place.y = tab.y;
       const top = box.getBoundingClientRect().top + 90, now = heads.filter((x) => x.getBoundingClientRect().top <= top).at(-1)?.id;
       for (const b of document.querySelectorAll(".toc button")) { const on = b.dataset.to === now; b.toggleAttribute("aria-current", on); if (on) b.setAttribute("aria-current", "true"); }
     };

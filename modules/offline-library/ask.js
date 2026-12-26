@@ -34,12 +34,12 @@
         return h("details", { id: `source-${n}`, class: r.text && !r.cited.includes(n) ? "unused" : "", open: !r.text && n < 4 },
           h("summary", null, h("b", null, n), h("span", { class: "grow" }, p.reference.title, p.reference.place ? h("small", null, ` › ${p.reference.place}`) : null)),
           h("div", { class: "fragment", lang: l?.language }, W.prose(p.reference.place ? p.text.replace(/^#{2,6} [^\n]*\n+/, "") : p.text)),
-          h("div", { class: "row" }, h("button", { onclick: () => open(p) }, t("read")), h("small", null, [l?.title, t("edition", { date: W.date(p.reference.version) }), l?.license].filter(Boolean).join(" · "))));
+          h("div", { class: "row" }, h("button", { onclick: () => open(p) }, t("read")), h("small", null, [l?.title, W.edition(l, p.reference.version), l?.license].filter(Boolean).join(" · "))));
       })));
   }
 
   W.views.ask = async (d) => {
-    if (d) { only = d.only ?? null; if (d.question !== undefined) question = d.question; if (d.only || d.question !== undefined) { stop?.abort(); result = null; wrong = null; step = ""; } }
+    if (d) { only = d.only ?? null; if (d.library !== undefined) library = d.library; if (d.question !== undefined) question = d.question; if (d.only || d.question !== undefined) { stop?.abort(); result = null; wrong = null; step = ""; } }
     const usable = W.usable();
     if (!usable.length) return W.views.home();
     if (d?.run) queueMicrotask(run);

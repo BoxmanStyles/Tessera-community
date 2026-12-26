@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "tool": "components",
+  "version": "1.0.0",
+  "minTessera": "1.9.0",
+  "catalog": {
+    "version": 1,
+    "author": "Tessera",
+    "license": "MIT",
+    "items": [
+      {
+        "kind": "button",
+        "es": "Acción",
+        "en": "Action",
+        "labelEs": "Continuar",
+        "labelEn": "Continue"
+      },
+      {
+        "kind": "notice",
+        "es": "Aviso",
+        "en": "Notice",
+        "labelEs": "Cambios guardados",
+        "labelEn": "Changes saved"
+      },
+      {
+        "kind": "search",
+        "es": "Búsqueda",
+        "en": "Search",
+        "labelEs": "Buscar",
+        "labelEn": "Search"
+      },
+      {
+        "kind": "email",
+        "es": "Correo",
+        "en": "Email",
+        "labelEs": "Correo",
+        "labelEn": "Email"
+      },
+      {
+        "kind": "progress",
+        "es": "Progreso",
+        "en": "Progress",
+        "labelEs": "Progreso",
+        "labelEn": "Progress"
+      },
+      {
+        "kind": "card",
+        "es": "Tarjeta",
+        "en": "Card",
+        "labelEs": "Proyecto",
+        "labelEn": "Project"
+      },
+      {
+        "kind": "quote",
+        "es": "Cita",
+        "en": "Quote",
+        "labelEs": "Una idea",
+        "labelEn": "An idea"
+      },
+      {
+        "kind": "faq",
+        "es": "Desplegable",
+        "en": "Disclosure",
+        "labelEs": "Detalles",
+        "labelEn": "Details"
+      },
+      {
+        "kind": "badge",
+        "es": "Etiqueta",
+        "en": "Badge",
+        "labelEs": "Nuevo",
+        "labelEn": "New"
+      },
+      {
+        "kind": "check",
+        "es": "Casilla",
+        "en": "Checkbox",
+        "labelEs": "Confirmar",
+        "labelEn": "Confirm"
+      },
+      {
+        "kind": "date",
+        "es": "Fecha",
+        "en": "Date",
+        "labelEs": "Fecha",
+        "labelEn": "Date"
+      },
+      {
+        "kind": "code",
+        "es": "Código",
+        "en": "Code",
+        "labelEs": "Ejemplo",
+        "labelEn": "Example"
+      }
+    ]
+  }
+}

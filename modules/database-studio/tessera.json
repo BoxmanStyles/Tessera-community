@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "database-studio",
+  "kind": "tool",
+  "name": "Database Studio",
+  "description": "Abre bases de datos SQLite y PostgreSQL: tablas, relaciones y consultas, página a página. Por defecto solo lee; escribir te pregunta antes, y borrar una tabla entera pregunta aparte. Una IA puede proponer una consulta, pero nunca la ejecuta.",
+  "version": "1.0.0",
+  "author": "Tessera",
+  "license": "MIT",
+  "repository": "BoxmanStyles/Tessera-community",
+  "minTessera": "1.9.0",
+  "permissions": [],
+  "dependencies": [],
+  "maintenance": "active",
+  "language": "es",
+  "screenshots": [],
+  "platforms": [
+    "windows"
+  ],
+  "tags": [
+    "sqlite",
+    "postgresql",
+    "sql",
+    "base-de-datos"
+  ],
+  "card": {
+    "description": {
+      "en": "Open SQLite and PostgreSQL databases: tables, relations and queries, page by page. It reads by default; writing asks you first, and losing a whole table asks apart. An AI can propose a query, but never runs it.",
+      "es": "Abre bases de datos SQLite y PostgreSQL: tablas, relaciones y consultas, página a página. Por defecto solo lee; escribir te pregunta antes, y borrar una tabla entera pregunta aparte. Una IA puede proponer una consulta, pero nunca la ejecuta."
+    },
+    "requirements": [
+      {
+        "en": "Tessera 1.9.0 or later.",
+        "es": "Tessera 1.9.0 o posterior."
+      },
+      {
+        "en": "For PostgreSQL, a server with TLS and a valid certificate.",
+        "es": "Para PostgreSQL, un servidor con TLS y un certificado válido."
+      }
+    ],
+    "setup": [
+      {
+        "en": "Install it and press Open in Plugins > Community.",
+        "es": "Instálala y pulsa Abrir en Plugins > Comunidad."
+      },
+      {
+        "en": "Use the project's own database, open a SQLite file or fill in your PostgreSQL server.",
+        "es": "Usa la base propia del proyecto, abre un archivo SQLite o escribe los datos de tu servidor PostgreSQL."
+      },
+      {
+        "en": "Press Tables to start. Make a copy before changing an important database.",
+        "es": "Pulsa Tablas para empezar. Haz una copia antes de cambiar una base importante."
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "component-library",
+  "kind": "tool",
+  "name": "Biblioteca de componentes",
+  "description": "Doce componentes listos para Atelier IDE, en HTML, React, Vue y Svelte. Míralos, cambia el texto e insértalos en el archivo abierto. Sin dependencias.",
+  "version": "1.0.0",
+  "author": "Tessera",
+  "license": "MIT",
+  "repository": "BoxmanStyles/Tessera-community",
+  "minTessera": "1.9.0",
+  "permissions": [],
+  "dependencies": [],
+  "maintenance": "active",
+  "language": "es",
+  "screenshots": [],
+  "platforms": [
+    "any"
+  ],
+  "tags": [
+    "componentes",
+    "html",
+    "react",
+    "svelte",
+    "vue"
+  ],
+  "card": {
+    "description": {
+      "en": "Twelve ready components for Atelier IDE, in HTML, React, Vue and Svelte. Look at them, change the text and insert them in the open file. No dependencies.",
+      "es": "Doce componentes listos para Atelier IDE, en HTML, React, Vue y Svelte. Míralos, cambia el texto e insértalos en el archivo abierto. Sin dependencias."
+    },
+    "requirements": [
+      {
+        "en": "Tessera 1.9.0 or later.",
+        "es": "Tessera 1.9.0 o posterior."
+      }
+    ],
+    "setup": [
+      {
+        "en": "Open a file in Atelier IDE.",
+        "es": "Abre un archivo en Atelier IDE."
+      },
+      {
+        "en": "Press the books icon in its side bar.",
+        "es": "Pulsa el icono de libros de su barra lateral."
+      },
+      {
+        "en": "Choose a component and press Insert. Ctrl+Z takes it out.",
+        "es": "Elige un componente y pulsa Insertar. Ctrl+Z lo quita."
+      }
+    ]
+  }
+}

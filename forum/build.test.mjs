@@ -90,7 +90,7 @@ test("a desktop has no permissions and its widgets are approved before it", asyn
 });
 
 test("scenes and looks of Muse only change how things look", async () => {
-  for (const kind of ["scene", "muse-look"]) {
+  for (const kind of ["scene", "muse-look", "library", "tool"]) {
     const e = example();
     Object.assign(e.manifest, { kind, permissions: [] });
     e.releases[0].permissions = [];

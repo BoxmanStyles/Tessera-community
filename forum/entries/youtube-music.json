@@ -5,7 +5,7 @@
     "kind": "module",
     "name": "Juka (Remasterd)",
     "description": "YouTube Music with its own sound: equalizer, speed, pitch, effects and presets, lyrics that follow the song, rooms to listen with friends, a 3D DJ that moves with the music, takes requests and can mix the songs live, TV, plugins and an optional ad blocker. Needs Tessera 1.9.1. YouTube Music con sonido propio: ecualizador, velocidad, tono, efectos y preajustes, letras que siguen la canción, salas para escuchar con amigos, un DJ en 3D que se mueve con la música, acepta peticiones y puede mezclar las canciones en vivo, TV, plugins y un bloqueador de anuncios opcional. Pide Tessera 1.9.1.",
-    "version": "2.3.0",
+    "version": "2.4.0",
     "author": "Tessera",
     "license": "MIT",
     "repository": "BoxmanStyles/Tessera-community",
@@ -44,6 +44,25 @@
   "repoId": 1505964374,
   "addedAt": "2026-12-25",
   "releases": [
+    {
+      "version": "2.4.0",
+      "tag": "v1.7.0",
+      "commit": "ccf33ea0905e21dcce702511e9849fa444b1677e",
+      "url": "https://github.com/BoxmanStyles/Tessera-community/releases/download/v1.7.0/youtube-music.virgamodule",
+      "sha256": "7cad2ee63ccb0c46c13b2214445cac71412debd79178a1dddc84e01b328e8a9f",
+      "bytes": 746433,
+      "permissions": [
+        "media"
+      ],
+      "dependencies": [],
+      "minTessera": "1.9.1",
+      "maxTessera": "",
+      "platforms": [
+        "any"
+      ],
+      "reviewedAt": "",
+      "notes": ""
+    },
     {
       "version": "2.3.0",
       "tag": "v1.6.0",

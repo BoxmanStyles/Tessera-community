@@ -1,0 +1,83 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "database-studio",
+    "kind": "tool",
+    "name": "Database Studio",
+    "description": "Abre bases de datos SQLite y PostgreSQL: tablas, relaciones y consultas, página a página. Por defecto solo lee; escribir te pregunta antes, y borrar una tabla entera pregunta aparte. Una IA puede proponer una consulta, pero nunca la ejecuta.",
+    "version": "1.0.0",
+    "author": "Tessera",
+    "license": "MIT",
+    "repository": "BoxmanStyles/Tessera-community",
+    "minTessera": "1.9.0",
+    "permissions": [],
+    "dependencies": [],
+    "maintenance": "active",
+    "language": "es",
+    "screenshots": [
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/database-studio-v1.0.0/modules/database-studio/card/1.png",
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/database-studio-v1.0.0/modules/database-studio/card/2.png"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "tags": [
+      "sqlite",
+      "postgresql",
+      "sql",
+      "base-de-datos"
+    ],
+    "card": {
+      "description": {
+        "en": "Open SQLite and PostgreSQL databases: tables, relations and queries, page by page. It reads by default; writing asks you first, and losing a whole table asks apart. An AI can propose a query, but never runs it.",
+        "es": "Abre bases de datos SQLite y PostgreSQL: tablas, relaciones y consultas, página a página. Por defecto solo lee; escribir te pregunta antes, y borrar una tabla entera pregunta aparte. Una IA puede proponer una consulta, pero nunca la ejecuta."
+      },
+      "requirements": [
+        {
+          "en": "Tessera 1.9.0 or later.",
+          "es": "Tessera 1.9.0 o posterior."
+        },
+        {
+          "en": "For PostgreSQL, a server with TLS and a valid certificate.",
+          "es": "Para PostgreSQL, un servidor con TLS y un certificado válido."
+        }
+      ],
+      "setup": [
+        {
+          "en": "Install it and press Open in Plugins > Community.",
+          "es": "Instálala y pulsa Abrir en Plugins > Comunidad."
+        },
+        {
+          "en": "Use the project's own database, open a SQLite file or fill in your PostgreSQL server.",
+          "es": "Usa la base propia del proyecto, abre un archivo SQLite o escribe los datos de tu servidor PostgreSQL."
+        },
+        {
+          "en": "Press Tables to start. Make a copy before changing an important database.",
+          "es": "Pulsa Tablas para empezar. Haz una copia antes de cambiar una base importante."
+        }
+      ]
+    },
+    "icon": "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/database-studio-v1.0.0/modules/database-studio/card/icon.png"
+  },
+  "repoId": 1505964374,
+  "addedAt": "2026-12-26",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "tag": "database-studio-v1.0.0",
+      "commit": "9a8162d1189ff8771d6198116706a0f0b7f09352",
+      "url": "https://github.com/BoxmanStyles/Tessera-community/releases/download/database-studio-v1.0.0/database-studio-1.0.0.tessera.json",
+      "sha256": "09da3684406d8842f902ebcf8b5571bf5df6334427ec32fd0ff72a239010f328",
+      "bytes": 1219,
+      "permissions": [],
+      "dependencies": [],
+      "minTessera": "1.9.0",
+      "maxTessera": "",
+      "platforms": [
+        "windows"
+      ],
+      "reviewedAt": "",
+      "notes": "Primera versión: SQLite y PostgreSQL, tablas, relaciones, consultas, escritura con confirmación y propuestas con IA."
+    }
+  ]
+}

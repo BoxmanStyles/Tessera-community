@@ -1,0 +1,79 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "component-library",
+    "kind": "tool",
+    "name": "Biblioteca de componentes",
+    "description": "Doce componentes listos para Atelier IDE, en HTML, React, Vue y Svelte. Míralos, cambia el texto e insértalos en el archivo abierto. Sin dependencias.",
+    "version": "1.0.0",
+    "author": "Tessera",
+    "license": "MIT",
+    "repository": "BoxmanStyles/Tessera-community",
+    "minTessera": "1.9.0",
+    "permissions": [],
+    "dependencies": [],
+    "maintenance": "active",
+    "language": "es",
+    "screenshots": [
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/component-library-v1.0.0/modules/component-library/card/1.png"
+    ],
+    "platforms": [
+      "any"
+    ],
+    "tags": [
+      "componentes",
+      "html",
+      "react",
+      "svelte",
+      "vue"
+    ],
+    "card": {
+      "description": {
+        "en": "Twelve ready components for Atelier IDE, in HTML, React, Vue and Svelte. Look at them, change the text and insert them in the open file. No dependencies.",
+        "es": "Doce componentes listos para Atelier IDE, en HTML, React, Vue y Svelte. Míralos, cambia el texto e insértalos en el archivo abierto. Sin dependencias."
+      },
+      "requirements": [
+        {
+          "en": "Tessera 1.9.0 or later.",
+          "es": "Tessera 1.9.0 o posterior."
+        }
+      ],
+      "setup": [
+        {
+          "en": "Open a file in Atelier IDE.",
+          "es": "Abre un archivo en Atelier IDE."
+        },
+        {
+          "en": "Press the books icon in its side bar.",
+          "es": "Pulsa el icono de libros de su barra lateral."
+        },
+        {
+          "en": "Choose a component and press Insert. Ctrl+Z takes it out.",
+          "es": "Elige un componente y pulsa Insertar. Ctrl+Z lo quita."
+        }
+      ]
+    },
+    "icon": "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/component-library-v1.0.0/modules/component-library/card/icon.png"
+  },
+  "repoId": 1505964374,
+  "addedAt": "2026-12-26",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "tag": "component-library-v1.0.0",
+      "commit": "9a8162d1189ff8771d6198116706a0f0b7f09352",
+      "url": "https://github.com/BoxmanStyles/Tessera-community/releases/download/component-library-v1.0.0/component-library-1.0.0.tessera.json",
+      "sha256": "69851240a1f8f2792ef45cba20dbea5cb40672e00e6207716a6b3f521900ad9d",
+      "bytes": 2957,
+      "permissions": [],
+      "dependencies": [],
+      "minTessera": "1.9.0",
+      "maxTessera": "",
+      "platforms": [
+        "any"
+      ],
+      "reviewedAt": "",
+      "notes": "Primera versión, con 12 componentes en 4 formatos."
+    }
+  ]
+}

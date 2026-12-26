@@ -4,12 +4,12 @@
     "id": "youtube-music",
     "kind": "module",
     "name": "Juka (Remasterd)",
-    "description": "YouTube Music with its own sound: equalizer, speed, pitch, effects and presets, lyrics that follow the song, rooms to listen with friends, a DJ to ask for music that can mix the songs live, TV, plugins and an optional ad blocker. Needs Tessera 1.9.0. YouTube Music con sonido propio: ecualizador, velocidad, tono, efectos y preajustes, letras que siguen la canción, salas para escuchar con amigos, un DJ al que pedirle música y que puede mezclar las canciones en vivo, TV, plugins y un bloqueador de anuncios opcional. Pide Tessera 1.9.0.",
-    "version": "2.2.0",
+    "description": "YouTube Music with its own sound: equalizer, speed, pitch, effects and presets, lyrics that follow the song, rooms to listen with friends, a 3D DJ that moves with the music, takes requests and can mix the songs live, TV, plugins and an optional ad blocker. Needs Tessera 1.9.1. YouTube Music con sonido propio: ecualizador, velocidad, tono, efectos y preajustes, letras que siguen la canción, salas para escuchar con amigos, un DJ en 3D que se mueve con la música, acepta peticiones y puede mezclar las canciones en vivo, TV, plugins y un bloqueador de anuncios opcional. Pide Tessera 1.9.1.",
+    "version": "2.3.0",
     "author": "Tessera",
     "license": "MIT",
     "repository": "BoxmanStyles/Tessera-community",
-    "minTessera": "1.9.0",
+    "minTessera": "1.9.1",
     "platforms": [
       "any"
     ],
@@ -23,20 +23,20 @@
     ],
     "maintenance": "active",
     "screenshots": [
-      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/9a8162d1189ff8771d6198116706a0f0b7f09352/cards/youtube-music/6.png",
-      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/9a8162d1189ff8771d6198116706a0f0b7f09352/cards/youtube-music/7.png",
-      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/9a8162d1189ff8771d6198116706a0f0b7f09352/cards/youtube-music/8.png"
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/6803e7e66f0c8c4663652141ebea96d5eaea2a70/cards/youtube-music/9.png",
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/6803e7e66f0c8c4663652141ebea96d5eaea2a70/cards/youtube-music/10.png",
+      "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/6803e7e66f0c8c4663652141ebea96d5eaea2a70/cards/youtube-music/7.png"
     ],
     "icon": "https://raw.githubusercontent.com/BoxmanStyles/Tessera-community/e1d1d3a572c63ef3917f27c29c663a4b2e7dc57b/cards/youtube-music/icon.png",
     "card": {
       "description": {
-        "en": "YouTube Music with its own sound: equalizer, speed, pitch, effects and presets, synced lyrics, a DJ you ask for songs and mixes, rooms to listen with friends, TV, plugins and an optional ad blocker. Tessera adds its own controls to the page and dresses it like the rest. It isn't an official product of YouTube or Google.",
-        "es": "YouTube Music con sonido propio: ecualizador, velocidad, tono, efectos y preajustes, letras sincronizadas, un DJ al que le pides canciones y mezclas, salas para escuchar con amigos, TV, plugins y un bloqueador de anuncios opcional. Tessera añade sus propios controles a la página y la viste como el resto. No es un producto oficial de YouTube ni de Google."
+        "en": "YouTube Music with its own sound: equalizer, speed, pitch, effects and presets, synced lyrics, a 3D DJ that moves with the music, takes requests and mixes the songs, rooms to listen with friends, TV, plugins and an optional ad blocker. Tessera adds its own controls to the page and dresses it like the rest. It isn't an official product of YouTube or Google.",
+        "es": "YouTube Music con sonido propio: ecualizador, velocidad, tono, efectos y preajustes, letras sincronizadas, un DJ en 3D que se mueve con la música, acepta peticiones y mezcla las canciones, salas para escuchar con amigos, TV, plugins y un bloqueador de anuncios opcional. Tessera añade sus propios controles a la página y la viste como el resto. No es un producto oficial de YouTube ni de Google."
       },
       "requirements": [
         {
-          "en": "Tessera 1.9.0 or later.",
-          "es": "Tessera 1.9.0 o posterior."
+          "en": "Tessera 1.9.1 or later.",
+          "es": "Tessera 1.9.1 o posterior."
         }
       ]
     }
@@ -44,6 +44,25 @@
   "repoId": 1505964374,
   "addedAt": "2026-12-25",
   "releases": [
+    {
+      "version": "2.3.0",
+      "tag": "v1.6.0",
+      "commit": "6803e7e66f0c8c4663652141ebea96d5eaea2a70",
+      "url": "https://github.com/BoxmanStyles/Tessera-community/releases/download/v1.6.0/youtube-music.virgamodule",
+      "sha256": "8e4d8b3013d7241d14e27ce1151be8723fe59977d4b23511821b8cfe7c0cb22f",
+      "bytes": 726837,
+      "permissions": [
+        "media"
+      ],
+      "dependencies": [],
+      "minTessera": "1.9.1",
+      "maxTessera": "",
+      "platforms": [
+        "any"
+      ],
+      "reviewedAt": "",
+      "notes": ""
+    },
     {
       "version": "2.2.0",
       "tag": "v1.5.0",
